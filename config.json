@@ -167,9 +167,9 @@
       "from": 6,
       "to": 22
     },
-    "maxStoriesPerRun": 4,
-    "maxStoriesPerDay": 30,
-    "maxChecksPerRun": 8,
+    "maxStoriesPerRun": 8,
+    "maxStoriesPerDay": 60,
+    "maxChecksPerRun": 14,
     "minSourceWords": 80,
     "runBudgetMinutes": 11,
     "maxAgeHours": 36,
@@ -202,7 +202,7 @@
     },
     "images": {
       "useLibrary": true,
-      "usePexels": true,
+      "usePexels": false,
       "useOpenverse": false,
       "allowAiImages": false,
       "caption": "सांकेतिक तस्वीर"

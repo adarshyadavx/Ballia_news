@@ -25,18 +25,19 @@ export async function filterItem(cfg: AutoCfg, item: { title: string; snippet: s
 
 export type Written = { headline: string; summary: string; body: string; breaking: boolean };
 
-export async function writeStory(cfg: AutoCfg, input: { title: string; snippet: string; text: string; sources: string[] }) {
+export async function writeStory(cfg: AutoCfg, input: { title: string; snippet: string; text: string; sources: string[]; problems?: string[] }) {
   const { min, max } = cfg.wordCount;
-  const write = (model: string) => askJson<Written>(model,
+  const write = (model: string, attempts?: number) => askJson<Written>(model,
     `You are a careful Hindi news writer for a Ballia local news website. Rules: 1) write in your own words, never copy sentences from the source; ` +
     `2) use ONLY facts present in the material given, no guesses, no opinions, no invented names, numbers or quotes; ` +
     `3) neutral simple Hindi; attribute claims ("पुलिस के अनुसार", "प्रशासन के अनुसार"); 4) never name victims of sexual offences or child victims; ` +
     `5) never call an accused person guilty; 6) do not write the source line, it is added separately.`,
     `Source headline: ${input.title}\nSnippet: ${input.snippet}\nSource text:\n${input.text || "(not available, use the headline and snippet only)"}\nPublishers: ${input.sources.join(", ")}\n\n` +
     `JSON keys: headline (Hindi, max 70 characters), summary (Hindi, one line, max 180 characters), body (Hindi, ${min}-${max} words, plain paragraphs separated by a blank line), ` +
-    `breaking (true only for a major emergency or disaster). Cover who, what, where, when, why and background in separate short paragraphs, using every relevant fact in the source text.`, 4000);
+    `breaking (true only for a major emergency or disaster). Cover who, what, where, when, why and background in separate short paragraphs, using every relevant fact in the source text.` +
+    (input.problems?.length ? `\n\nA fact checker rejected an earlier draft. Do not repeat these errors:\n- ${input.problems.join("\n- ")}` : ""), 4000, attempts);
   const main = modelFor(cfg, "write"), spare = modelFor(cfg, "filter");
-  try { return await write(main); }
+  try { return await write(main, main === spare ? undefined : 1); }
   catch (e) {
     // The better model is busy or out of free quota: write with the lighter one instead of publishing nothing.
     if (!/rate limit|gemini 503|timeout/i.test((e as Error).message)) throw e;
@@ -62,7 +63,5 @@ export function localSafety(story: Written): string | null {
   return null;
 }
 
-export const wordOk = (cfg: AutoCfg, body: string) => {
-  const n = words(body);
-  return n >= cfg.wordCount.min * 0.7 && n <= cfg.wordCount.max * 1.5;
-};
+// Short stories are fine; only an almost empty one is held.
+export const wordOk = (body: string) => words(body) >= 40;

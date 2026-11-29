@@ -100,12 +100,19 @@ async function main() {
 
           const art = page!;
           sources = [{ name: item.publisher, url: art.url }, ...item.extra.map((x) => ({ name: x.publisher, url: x.link }))];
-          const written = await writeStory(cfg, { title: item.title, snippet: item.snippet, text: art.text, sources: sources.map((s) => s.name) });
+          const input = { title: item.title, snippet: item.snippet, text: art.text, sources: sources.map((s) => s.name) };
+          let written = await writeStory(cfg, input);
           // The model gave no usable story: mark it seen so it is not paid for again every 3 hours.
           // (Thrown errors such as network or API outages are left unseen and retried next run.)
           if (!written?.headline || !written.body) { errors.push(`write failed: ${item.title}`); await markSeen(); rejected++; continue; }
 
-          const check = await checkStory(cfg, { title: item.title, snippet: item.snippet, text: art.text }, written);
+          let check = await checkStory(cfg, input, written);
+          // One correction pass: rewrite without the errors the checker found, then check again.
+          if (check && !check.sensitive && (!check.ok || check.confidence < cfg.confidenceMinScore)) {
+            const fixed = await writeStory(cfg, { ...input, problems: check.problems ?? [] });
+            const again = fixed?.headline && fixed.body ? await checkStory(cfg, input, fixed) : null;
+            if (fixed && again) { written = fixed; check = again; }
+          }
           if (!check) reasons.push("जाँच विफल");
           else {
             if (!check.ok) reasons.push(`तथ्य जाँच: ${(check.problems ?? []).join("; ") || "असंगति"}`);
@@ -113,7 +120,7 @@ async function main() {
             if (check.confidence < cfg.confidenceMinScore) reasons.push(`कम भरोसा (${check.confidence})`);
           }
           const local = localSafety(written); if (local) reasons.push(local);
-          if (!wordOk(cfg, written.body)) reasons.push("शब्द सीमा");
+          if (!wordOk(written.body)) reasons.push("शब्द सीमा");
           confidence = check?.confidence ?? null;
           story = {
             headline: written.headline, summary: written.summary, breaking: written.breaking, writer: baseConfig.site.name,

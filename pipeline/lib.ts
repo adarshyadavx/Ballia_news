@@ -34,9 +34,9 @@ let lastGemini = 0;
 const GEMINI_GAP_MS = 6500;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function geminiText(model: string, system: string, user: string, maxTokens: number): Promise<string> {
+async function geminiText(model: string, system: string, user: string, maxTokens: number, attempts: number): Promise<string> {
   const key = process.env.GEMINI_API_KEY!;
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < attempts; attempt++) {
     const wait = lastGemini + GEMINI_GAP_MS - Date.now();
     if (wait > 0) await sleep(wait);
     lastGemini = Date.now();
@@ -50,7 +50,7 @@ async function geminiText(model: string, system: string, user: string, maxTokens
       }),
       signal: AbortSignal.timeout(120000),
     });
-    if (res.status === 429 || res.status === 503) { await sleep(15000 * (attempt + 1)); continue; }
+    if (res.status === 429 || res.status === 503) { if (attempt + 1 < attempts) await sleep(15000 * (attempt + 1)); continue; }
     if (!res.ok) throw new Error(`gemini ${res.status}: ${(await res.text()).slice(0, 200)}`);
     const body = await res.json() as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
     return (body.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("");
@@ -65,12 +65,12 @@ export function modelFor(cfg: AutoCfg, step: "filter" | "write" | "check"): stri
 }
 
 // Ask a model for JSON only and parse it. Returns null if the answer is not valid JSON.
-export async function askJson<T>(model: string, system: string, user: string, maxTokens = 1200): Promise<T | null> {
+export async function askJson<T>(model: string, system: string, user: string, maxTokens = 1200, attempts = 4): Promise<T | null> {
   const sys = `${system}\n\nReply with one JSON object only. No markdown, no commentary.`;
   let text: string;
   if (model.startsWith("gemini")) {
     if (!process.env.GEMINI_API_KEY) throw new Error("GEMINI_API_KEY is not set");
-    text = await geminiText(model, sys, user, maxTokens);
+    text = await geminiText(model, sys, user, maxTokens, attempts);
   } else {
     const res = await ai().messages.create({ model, max_tokens: maxTokens, system: sys, messages: [{ role: "user", content: user }] });
     text = res.content.map((b) => (b.type === "text" ? b.text : "")).join("");
