@@ -203,6 +203,7 @@
     "images": {
       "useLibrary": true,
       "usePexels": false,
+      "headlineCards": true,
       "useOpenverse": false,
       "allowAiImages": false,
       "caption": "सांकेतिक तस्वीर"

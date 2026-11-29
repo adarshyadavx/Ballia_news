@@ -1,10 +1,11 @@
-// Step 7: licensed image. Own library -> Pexels -> Openverse -> default category picture.
+// Step 7: licensed image. Own library -> Pexels -> Openverse -> headline card (-> category drawing).
 // Never the newspaper's photo. Every photo is copied into our own storage, with its credit.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import sharp from "sharp";
+import { storeCard } from "./card";
 import { baseConfig, type AutoCfg } from "./lib";
 
-export type Picked = { url: string; type: "library" | "stock" | "default"; credit: string };
+export type Picked = { url: string; type: "library" | "stock" | "default"; credit: string; card?: boolean };
 
 const DEFAULTS: Record<string, string> = {
   "ballia-city": "ghat", tehsil: "village", crime: "crime", politics: "politics", education: "education",
@@ -48,7 +49,7 @@ async function openverse(query: string): Promise<OvResult[]> {
 
 export async function pickImage(
   supabase: SupabaseClient, cfg: AutoCfg,
-  q: { category: string; area: string; tags: string[]; keywords: string; seed?: string },
+  q: { category: string; area: string; tags: string[]; keywords: string; seed?: string; headline?: string; cardCategory?: string },
 ): Promise<Picked> {
   const seed = q.seed ?? `${q.category}-${Date.now()}`;
 
@@ -100,6 +101,13 @@ export async function pickImage(
         }
       }
     } catch (e) { console.error("openverse failed:", (e as Error).message); }
+  }
+
+  if (cfg.images.headlineCards && q.headline) {
+    try {
+      const url = await storeCard(supabase, q.headline, q.cardCategory ?? q.category);
+      if (url) return { url, type: "default", credit: baseConfig.site.name, card: true };
+    } catch (e) { console.error("headline card failed:", (e as Error).message); }
   }
 
   return { url: `/samples/${DEFAULTS[q.category] ?? "ghat"}.svg`, type: "default", credit: baseConfig.site.name };

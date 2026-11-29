@@ -131,6 +131,7 @@ async function main() {
 
         const img = await pickImage(supabase, cfg, {
           category: meta.photoCategory ?? meta.category, area: meta.area, tags: meta.tags, keywords: meta.keywords, seed: story.headline,
+          headline: story.headline.slice(0, 120), cardCategory: meta.category,
         });
         const publish = mode === "run" && cfg.autoPublish && reasons.length === 0;
         if (mode === "draft" || !cfg.autoPublish) reasons.push("ऑटो-पब्लिश बंद (ड्राफ्ट)");
@@ -140,7 +141,7 @@ async function main() {
 
         const { error } = await supabase.from("news").insert({
           headline: story.headline.slice(0, 120), slug: makeSlug(story.headline), summary: story.summary.slice(0, 290), content: story.html,
-          main_image: img.url, image_caption: `${cfg.images.caption} · ${img.credit}`, category_id,
+          main_image: img.url, image_caption: img.card ? null : `${cfg.images.caption} · ${img.credit}`, category_id,
           area: meta.area || null, tags: meta.tags, writer_name: story.writer,
           is_breaking: publish && cfg.autoBreaking && story.breaking, is_featured: false,
           status: publish ? "published" : "draft", review_status: publish ? "published" : "held",
