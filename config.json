@@ -111,7 +111,7 @@
     ],
     "nativeBanner": {
       "enabled": true,
-      "key": "https://bicea.org/21/1a97409d4a3055eba7a62a83ccf867ce",
+      "key": "https://bicea.org/21/40b8eb65d63dc368437e45cf70338383",
       "homeEvery": 5,
       "categoryEvery": 6,
       "articleAfterParagraph": 3,
@@ -120,22 +120,25 @@
     "displayBanner": {
       "enabled": true,
       "desktopSidebar": {
-        "key": "ADSTERRA_300x250_KEY",
+        "key": "a89e1608429d9737c9b21997933d2fe5",
+        "src": "https://bicea.org/22/a89e1608429d9737c9b21997933d2fe5",
         "sticky": true
       },
       "desktopFooter": {
         "key": "ADSTERRA_728x90_KEY"
       },
       "mobileArticleEnd": {
-        "key": "ADSTERRA_300x250_KEY"
+        "key": "a89e1608429d9737c9b21997933d2fe5",
+        "src": "https://bicea.org/22/a89e1608429d9737c9b21997933d2fe5"
       },
       "mobileFooter": {
-        "key": "ADSTERRA_320x100_KEY"
+        "key": "98b2ed2e5126853b4828ca83785d2af4",
+        "src": "https://bicea.org/22/98b2ed2e5126853b4828ca83785d2af4"
       }
     },
     "socialBar": {
       "enabled": true,
-      "key": "https://bicea.org/14/4f90fb40f9b0684c5a5cf9404381bc28",
+      "key": "https://bicea.org/14/a78fc12cdf9f5f852ac053161b7ae0a7",
       "delaySeconds": 10,
       "orShowAfterScrollPercent": 50
     },

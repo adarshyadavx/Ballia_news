@@ -12,13 +12,13 @@ function resolve(slot: Slot) {
     case "native":
       return a.nativeBanner.enabled ? { type: "native" as const, key: a.nativeBanner.key, w: 0, h: 250, cls: "" } : null;
     case "sidebar":
-      return a.displayBanner.enabled ? { type: "banner" as const, key: a.displayBanner.desktopSidebar.key, w: 300, h: 250, cls: "hidden lg:block lg:sticky lg:top-4" } : null;
+      return a.displayBanner.enabled ? { type: "banner" as const, key: a.displayBanner.desktopSidebar.key, src: a.displayBanner.desktopSidebar.src, w: 300, h: 250, cls: "hidden lg:block lg:sticky lg:top-4" } : null;
     case "desktopFooter":
       return a.displayBanner.enabled ? { type: "banner" as const, key: a.displayBanner.desktopFooter.key, w: 728, h: 90, cls: "hidden lg:block" } : null;
     case "mobileArticleEnd":
-      return a.displayBanner.enabled ? { type: "banner" as const, key: a.displayBanner.mobileArticleEnd.key, w: 300, h: 250, cls: "lg:hidden" } : null;
+      return a.displayBanner.enabled ? { type: "banner" as const, key: a.displayBanner.mobileArticleEnd.key, src: a.displayBanner.mobileArticleEnd.src, w: 300, h: 250, cls: "lg:hidden" } : null;
     case "mobileFooter":
-      return a.displayBanner.enabled ? { type: "banner" as const, key: a.displayBanner.mobileFooter.key, w: 320, h: 100, cls: "lg:hidden" } : null;
+      return a.displayBanner.enabled ? { type: "banner" as const, key: a.displayBanner.mobileFooter.key, src: a.displayBanner.mobileFooter.src, w: 320, h: 50, cls: "lg:hidden" } : null;
   }
 }
 
@@ -90,7 +90,7 @@ export function AdSlot({ slot, className = "" }: { slot: Slot; className?: strin
   );
 
   if (cfg.type === "banner") {
-    const doc = `<html><body style="margin:0"><script>atOptions={'key':'${cfg.key}','format':'iframe','height':${cfg.h},'width':${cfg.w},'params':{}};</script><script src="https://www.highperformancedisplayformat.com/${cfg.key}/invoke.js"></script></body></html>`;
+    const doc = `<html><body style="margin:0"><script>atOptions={'key':'${cfg.key}','format':'iframe','height':${cfg.h},'width':${cfg.w},'params':{}};</script><script data-cfasync="false" src="${("src" in cfg && cfg.src) || `https://www.highperformancedisplayformat.com/${cfg.key}/invoke.js`}"></script></body></html>`;
     return (
       <div className={`my-4 ${cfg.cls} ${className}`}>
         {label}
