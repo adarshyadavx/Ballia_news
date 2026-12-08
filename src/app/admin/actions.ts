@@ -15,6 +15,8 @@ export async function signOut() {
 export type NewsInput = {
   id?: string;
   headline: string; summary: string; content: string;
+  // Optional English version (all three, or none).
+  headline_en: string; summary_en: string; content_en: string;
   main_image: string; image_caption: string;
   category_id: string; area: string; tags: string; youtube_url: string; writer_name: string;
   is_breaking: boolean; is_featured: boolean;
@@ -37,12 +39,24 @@ export async function saveNews(input: NewsInput): Promise<SaveResult> {
   if (!input.main_image) return { ok: false, error: "Main photo is required." };
   if (!input.category_id) return { ok: false, error: "Please choose a category." };
 
+  const headlineEn = input.headline_en.trim();
+  const summaryEn = input.summary_en.trim();
+  const contentEn = cleanHtml(input.content_en);
+  const hasContentEn = !!contentEn.replace(/<[^>]*>/g, "").trim();
+  const english = [headlineEn, summaryEn, hasContentEn].filter(Boolean).length;
+  if (english > 0 && english < 3) return { ok: false, error: "English version: fill in the English headline, summary and story, or leave all three empty." };
+  if (headlineEn.length > 140) return { ok: false, error: "English headline is too long (max 140 characters)." };
+  if (summaryEn.length > 320) return { ok: false, error: "English summary is too long (max about 250 characters)." };
+
   // Editors can never publish.
   let status = input.status;
   if (!isAdmin && status === "published") status = "pending_review";
 
   const row = {
     headline, summary, content,
+    headline_en: english ? headlineEn : null,
+    summary_en: english ? summaryEn : null,
+    content_en: english ? contentEn : null,
     main_image: input.main_image,
     image_caption: input.image_caption.trim() || null,
     category_id: input.category_id,

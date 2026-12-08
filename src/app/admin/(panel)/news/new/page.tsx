@@ -8,7 +8,7 @@ export default async function NewNews() {
     <div>
       <h1 className="mb-3 text-2xl font-bold tracking-tight">नई खबर</h1>
       <NewsForm isAdmin={profile.role === "admin"} categories={cats ?? []}
-        initial={{ headline: "", summary: "", content: "", main_image: "", image_caption: "", category_id: "", area: "",
+        initial={{ headline: "", summary: "", content: "", headline_en: "", summary_en: "", content_en: "", main_image: "", image_caption: "", category_id: "", area: "",
           tags: "", youtube_url: "", writer_name: "", is_breaking: false, is_featured: false, status: "draft" }} />
     </div>
   );

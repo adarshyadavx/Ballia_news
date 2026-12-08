@@ -16,6 +16,7 @@ export default async function EditNews({ params }: { params: Promise<{ id: strin
       <NewsForm isAdmin={profile.role === "admin"} categories={cats ?? []}
         initial={{
           id: n.id, slug: n.slug, headline: n.headline, summary: n.summary, content: n.content, main_image: n.main_image,
+          headline_en: n.headline_en ?? "", summary_en: n.summary_en ?? "", content_en: n.content_en ?? "",
           image_caption: n.image_caption ?? "", category_id: n.category_id, area: n.area ?? "", tags: (n.tags ?? []).join(", "),
           youtube_url: n.youtube_url ?? "", writer_name: n.writer_name ?? "", is_breaking: n.is_breaking, is_featured: n.is_featured, status: n.status,
         }} />

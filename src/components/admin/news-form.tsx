@@ -19,13 +19,19 @@ export function NewsForm({ initial, categories, isAdmin }: {
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [preview, setPreview] = useState(false);
+  const [showEn, setShowEn] = useState(!!initial.headline_en);
+  const [hindiEdited, setHindiEdited] = useState(false);
   const idRef = useRef<string | undefined>(initial.id);
   const [slug, setSlug] = useState<string | undefined>(initial.slug);
   const dirty = useRef(false);
   const latest = useRef(f);
   useEffect(() => { latest.current = f; }, [f]);
 
-  const set = <K extends keyof FormInitial>(k: K, v: FormInitial[K]) => { dirty.current = true; setF((cur) => ({ ...cur, [k]: v })); };
+  const set = <K extends keyof FormInitial>(k: K, v: FormInitial[K]) => {
+    dirty.current = true;
+    if (k === "headline" || k === "summary" || k === "content") setHindiEdited(true);
+    setF((cur) => ({ ...cur, [k]: v }));
+  };
 
   const save = useCallback(async (status: NewsStatus, auto = false) => {
     if (!auto) setBusy(true);
@@ -78,6 +84,14 @@ export function NewsForm({ initial, categories, isAdmin }: {
         {f.main_image && <img src={f.main_image} alt="" className="my-3 w-full rounded" />}
         {f.image_caption && <p className="text-sm text-muted-foreground">{f.image_caption}</p>}
         <div className="article mt-3 text-lg leading-8" dangerouslySetInnerHTML={{ __html: f.content }} />
+        {f.headline_en && (
+          <div className="mt-8 border-t pt-6" lang="en">
+            <p className="mb-2 text-xs font-bold tracking-wide text-muted-foreground uppercase">English version</p>
+            <h1 className="text-3xl font-extrabold">{f.headline_en}</h1>
+            <p className="mt-1 text-lg text-muted-foreground">{f.summary_en}</p>
+            <div className="article mt-3 text-lg leading-8" dangerouslySetInnerHTML={{ __html: f.content_en }} />
+          </div>
+        )}
       </div>
     );
   }
@@ -93,6 +107,31 @@ export function NewsForm({ initial, categories, isAdmin }: {
         <div className={label}>Full story *</div>
         <RichEditor value={f.content} onChange={(h) => set("content", h)} />
       </div>
+
+      <section className="rounded-lg border bg-muted/30 p-4">
+        <button type="button" onClick={() => setShowEn((v) => !v)} className="flex w-full cursor-pointer items-center justify-between text-left font-semibold">
+          <span>English version <span className="font-normal text-muted-foreground">(optional{f.headline_en ? ", filled in" : ""})</span></span>
+          <span aria-hidden>{showEn ? "▲" : "▼"}</span>
+        </button>
+        {showEn && (
+          <div className="mt-4 space-y-4" lang="en">
+            <p className="text-sm text-muted-foreground">Shown to readers who choose English. Fill in all three, or leave all empty to show the Hindi story.</p>
+            {hindiEdited && f.headline_en && (
+              <p role="status" className="rounded-lg bg-amber-500/15 px-3 py-2 text-sm font-semibold text-amber-800 dark:text-amber-300">
+                You changed the Hindi text. Check that the English version still says the same.
+              </p>
+            )}
+            <label className={label}>English headline
+              <input value={f.headline_en} onChange={(e) => set("headline_en", e.target.value)} maxLength={140} className={input} /></label>
+            <label className={label}>English summary <span className="font-normal text-muted-foreground">({f.summary_en.length}/250)</span>
+              <textarea value={f.summary_en} onChange={(e) => set("summary_en", e.target.value)} rows={2} maxLength={320} className={input} /></label>
+            <div>
+              <div className={label}>English story</div>
+              <RichEditor value={f.content_en} onChange={(h) => set("content_en", h)} />
+            </div>
+          </div>
+        )}
+      </section>
 
       <div className="grid gap-4 md:grid-cols-2">
         <div>
