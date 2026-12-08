@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { config } from "@/lib/config";
 import { injectScript, isExcluded, isReal, scriptSrc } from "./ad-utils";
+import { inApp } from "./in-app";
 
 // One Social Bar per page, only after a delay or half-page scroll.
 export function SocialBar() {
@@ -9,7 +10,7 @@ export function SocialBar() {
   const on = config.ads.enabled && c.enabled && isReal(c.key);
 
   useEffect(() => {
-    if (!on || isExcluded(window.location.pathname)) return;
+    if (!on || isExcluded(window.location.pathname) || inApp()) return;
     const src = scriptSrc(c.key);
     if (!src) return;
     let done = false;

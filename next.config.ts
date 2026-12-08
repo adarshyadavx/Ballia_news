@@ -9,6 +9,17 @@ const nextConfig: NextConfig = {
     // private and refuses, so photos break in `next dev`. Allowed only in development; production keeps the check.
     dangerouslyAllowLocalIP: process.env.NODE_ENV === "development",
   },
+  // The service worker must never be cached, or app users would keep an old version.
+  async headers() {
+    return [{
+      source: "/sw.js",
+      headers: [
+        { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+        { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+        { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self'" },
+      ],
+    }];
+  },
   turbopack: {
     rules: {
       "*.css": {

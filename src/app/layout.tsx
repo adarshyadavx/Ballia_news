@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { config } from "@/lib/config";
+import { ServiceWorker } from "@/components/layout/service-worker";
 
 const noto = Noto_Sans_Devanagari({
   variable: "--font-noto-devanagari",
@@ -39,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {config.site.darkMode && <script dangerouslySetInnerHTML={{ __html: themeScript }} />}
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">{children}<ServiceWorker /></body>
     </html>
   );
 }
