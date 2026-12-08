@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "live.ballianews.app",
+      "sha256_cert_fingerprints": [
+        "A7:46:13:A2:23:78:21:0A:EA:C1:FA:A7:C6:B5:9B:9A:86:B2:D6:A7:0B:E7:28:A2:95:6B:A6:DF:9B:32:85:0B"
+      ]
+    }
+  }
+]
