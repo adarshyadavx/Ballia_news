@@ -2,10 +2,18 @@ import Script from "next/script";
 import { config } from "@/lib/config";
 
 export function Analytics() {
-  const { googleAnalyticsId: ga, clarityId: cl } = config.analytics;
+  const { googleAnalyticsId: ga, googleTagManagerId: gtm, clarityId: cl } = config.analytics;
   return (
     <>
-      {ga && (
+      {/* Google tag for the Tag Manager container, as Google gives it. Use this or googleAnalyticsId, not both,
+          or every visit is counted twice. */}
+      {gtm && (
+        <>
+          <Script src={`https://www.googletagmanager.com/gtm.js?id=${gtm}`} strategy="afterInteractive" />
+          <Script id="gtm" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());`}</Script>
+        </>
+      )}
+      {ga && !gtm && (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} strategy="afterInteractive" />
           <Script id="ga" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga}');`}</Script>
