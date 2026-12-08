@@ -1,6 +1,6 @@
 // True when the site runs inside the Android app (TWA) or as an installed app.
-// Play Store rules forbid ads that redirect users or imitate system messages, so the popunder and
-// Social Bar are not shown there. The app opens "/?source=app"; Chrome also sends an android-app://
+// No Adsterra ads are shown there (native, banners, Social Bar, popunder); your own ads
+// (components/ads/direct-ad.tsx) still are. The app opens "/?source=app"; Chrome also sends an android-app://
 // referrer. The flag is kept for the visit, because later pages lose both.
 export function inApp(): boolean {
   try {

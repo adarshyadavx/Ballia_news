@@ -5,6 +5,7 @@ import { Search } from "lucide-react";
 import { getLatest, searchNews } from "@/lib/data";
 import { NewsCard } from "@/components/news/news-card";
 import { AdSlot } from "@/components/ads/ad-slot";
+import { DirectAd } from "@/components/ads/direct-ad";
 import { pageMeta } from "@/lib/seo";
 import { L } from "@/lib/i18n";
 import { SearchInput } from "./search-input";
@@ -48,6 +49,7 @@ async function SearchPageContent({ searchParams }: { searchParams: Promise<{ q?:
           {latest.map((n) => <NewsCard key={n.id} item={n} variant="row" />)}
         </>
       )}
+      <DirectAd className="mt-12" seed="search" />
     </main>
   );
 }

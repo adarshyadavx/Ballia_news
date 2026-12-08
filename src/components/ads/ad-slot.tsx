@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { config } from "@/lib/config";
 import { containerId, injectScript, isExcluded, isReal, scriptSrc } from "./ad-utils";
+import { inApp } from "./in-app";
 
 type Slot = "native" | "sidebar" | "desktopFooter" | "mobileArticleEnd" | "mobileFooter";
 
@@ -34,6 +35,8 @@ export function AdSlot({ slot, className = "" }: { slot: Slot; className?: strin
   const cfg = resolve(slot);
 
   useEffect(() => {
+    // No Adsterra ads inside the Android app; the slot stays empty (path stays null).
+    if (inApp()) return;
     const here = window.location.pathname;
     setPath(here);
     if (slot !== "native") return;

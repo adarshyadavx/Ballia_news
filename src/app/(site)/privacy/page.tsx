@@ -1,6 +1,7 @@
 import { config } from "@/lib/config";
 import { pageMeta } from "@/lib/seo";
 import { L } from "@/lib/i18n";
+import { DirectAd } from "@/components/ads/direct-ad";
 
 export const metadata = pageMeta("गोपनीयता नीति और शर्तें", "गोपनीयता नीति, कुकीज़ और उपयोग की शर्तें", "/privacy");
 
@@ -26,6 +27,7 @@ export default function PrivacyPage() {
         <h2><L hi="संपर्क" en="Contact" /></h2>
         <p>{[config.contact.email, config.contact.phone].filter(Boolean).join(" · ")}</p>
       </div>
+      <DirectAd className="mt-12" seed="privacy" />
     </main>
   );
 }

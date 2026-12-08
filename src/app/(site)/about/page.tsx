@@ -2,6 +2,7 @@ import { MapPin } from "lucide-react";
 import { config } from "@/lib/config";
 import { pageMeta } from "@/lib/seo";
 import { L } from "@/lib/i18n";
+import { DirectAd } from "@/components/ads/direct-ad";
 
 export const metadata = pageMeta("हमारे बारे में", `${config.site.name} के बारे में जानें`, "/about");
 
@@ -22,6 +23,7 @@ export default function AboutPage() {
         <h2><L hi="कार्यालय" en="Office" /></h2>
         <p className="flex items-center gap-2"><MapPin size={18} className="text-primary" /> <L hi={config.contact.address} en="Ballia, Uttar Pradesh" /></p>
       </div>
+      <DirectAd className="mt-12" seed="about" />
     </main>
   );
 }

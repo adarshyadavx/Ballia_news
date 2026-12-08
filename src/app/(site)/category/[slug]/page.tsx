@@ -11,6 +11,7 @@ import { categoryEn, categorySeo } from "@/lib/places";
 import { L } from "@/lib/i18n";
 import { NewsFeed } from "@/components/news/news-feed";
 import { AdSlot } from "@/components/ads/ad-slot";
+import { DirectAd } from "@/components/ads/direct-ad";
 
 type Props = { params: Promise<{ slug: string }> };
 const PAGE = 12;
@@ -39,6 +40,7 @@ async function CategoryPageContent({ params }: Props) {
 
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
         <div className="min-w-0 lg:col-span-8">
+          <DirectAd className="mt-0 lg:hidden" seed={cat.slug} />
           {items.length === 0 ? (
             <p className="rounded-2xl border border-dashed py-20 text-center text-muted-foreground"><L hi="अभी कोई खबर नहीं है" en="No news yet" /></p>
           ) : (
@@ -58,6 +60,7 @@ async function CategoryPageContent({ params }: Props) {
                 ))}
               </ul>
             </section>
+            <DirectAd className="hidden lg:block" seed={cat.slug} />
             <AdSlot slot="sidebar" className="lg:static" />
           </div>
         </aside>

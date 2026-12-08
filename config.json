@@ -100,6 +100,19 @@
     "googleTagManagerId": "GTM-5965XRQT",
     "clarityId": ""
   },
+  "directAds": {
+    "enabled": true,
+    "note": "Your own ads (not Adsterra). Each ad: set enabled to false to stop it. image goes in public/ads/.",
+    "items": [
+      {
+        "id": "lic-vijay-kumar-yadav",
+        "enabled": true,
+        "image": "/ads/lic-vijay-kumar-yadav.jpg",
+        "alt": "LIC एजेंट विजय कुमार यादव, सैटेलाइट शाखा बिल्थरारोड - बीमा, बचत और पेंशन योजनाएं। कॉल या WhatsApp: 9838554899",
+        "link": "https://wa.me/919838554899?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%88%E0%A4%82%E0%A4%A8%E0%A5%87%20%E0%A4%AC%E0%A4%B2%E0%A4%BF%E0%A4%AF%E0%A4%BE%20%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%9C%E0%A4%BC%20%E0%A4%AA%E0%A4%B0%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A4%BE%20%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%AA%E0%A4%A8%20%E0%A4%A6%E0%A5%87%E0%A4%96%E0%A4%BE%E0%A5%A4%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20LIC%20%E0%A4%AA%E0%A5%89%E0%A4%B2%E0%A4%BF%E0%A4%B8%E0%A5%80%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4"
+      }
+    ]
+  },
   "ads": {
     "enabled": true,
     "label": "प्रायोजित",

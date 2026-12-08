@@ -6,6 +6,7 @@ import { getCategories, getFeatured, getLatest, getMostRead, getVideoNews } from
 import { NewsCard, SectionTitle } from "@/components/news/news-card";
 import { NewsFeed } from "@/components/news/news-feed";
 import { AdSlot } from "@/components/ads/ad-slot";
+import { DirectAd } from "@/components/ads/direct-ad";
 import { pageMeta, siteJsonLd } from "@/lib/seo";
 import { L } from "@/lib/i18n";
 import { categoryEn } from "@/lib/places";
@@ -54,6 +55,8 @@ async function HomePageContent() {
         </section>
       )}
 
+      <DirectAd className="lg:hidden" seed="home" />
+
       <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="min-w-0 space-y-14 lg:col-span-8">
           <section>
@@ -95,6 +98,7 @@ async function HomePageContent() {
                 ))}
               </ol>
             </section>
+            <DirectAd className="hidden lg:block" seed="home" />
             <AdSlot slot="sidebar" />
           </div>
         </aside>

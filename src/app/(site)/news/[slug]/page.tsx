@@ -16,6 +16,7 @@ import { NewsCard, SectionTitle } from "@/components/news/news-card";
 import { ShareButtons, ShareFab } from "@/components/news/share-buttons";
 import { ViewCounter } from "@/components/news/view-counter";
 import { AdSlot } from "@/components/ads/ad-slot";
+import { DirectAd } from "@/components/ads/direct-ad";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -129,6 +130,7 @@ async function NewsPageContent({ params }: Props) {
           )}
 
           <div className="mt-8 border-t pt-6"><ShareButtons headline={news.headline} /></div>
+          <DirectAd className="lg:hidden" seed={news.slug} />
           <AdSlot slot="mobileArticleEnd" />
           <AdSlot slot="native" />
 
@@ -148,6 +150,7 @@ async function NewsPageContent({ params }: Props) {
               <h2 className="mb-4 text-lg font-bold tracking-tight"><L hi="ताज़ा खबरें" en="Latest news" /></h2>
               {latestOther.map((n) => <NewsCard key={n.id} item={n} variant="text" />)}
             </section>
+            <DirectAd className="hidden lg:block" seed={news.slug} />
             <AdSlot slot="sidebar" />
           </div>
         </aside>

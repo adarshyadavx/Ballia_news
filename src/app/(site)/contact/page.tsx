@@ -3,6 +3,7 @@ import { config } from "@/lib/config";
 import { pageMeta } from "@/lib/seo";
 import { ContactForm } from "./contact-form";
 import { L } from "@/lib/i18n";
+import { DirectAd } from "@/components/ads/direct-ad";
 
 export const metadata = pageMeta("संपर्क करें", "हमें खबर भेजें या संपर्क करें", "/contact");
 
@@ -46,6 +47,7 @@ export default function ContactPage() {
           </section>
         )}
       </div>
+      <DirectAd className="mt-12" seed="contact" />
     </main>
   );
 }
