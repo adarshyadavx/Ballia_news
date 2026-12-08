@@ -16,6 +16,10 @@ export interface News {
   slug: string;
   summary: string;
   content: string;
+  // English version (supabase/migrations/0006_english.sql); empty until written or translated.
+  headline_en?: string | null;
+  summary_en?: string | null;
+  content_en?: string | null;
   main_image: string;
   image_caption: string | null;
   category_id: string;

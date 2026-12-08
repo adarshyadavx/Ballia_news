@@ -23,7 +23,7 @@ export function ThemeToggle() {
   }, []);
 
   return (
-    <button type="button" onClick={toggleTheme} aria-label="थीम बदलें (लाइट / डार्क)" title="थीम बदलें"
+    <button type="button" onClick={toggleTheme} aria-label="थीम बदलें / Change theme" title="थीम बदलें / Change theme"
       className="relative inline-flex size-9 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
       <Sun size={18} strokeWidth={1.75} className="dark:hidden" />
       <Moon size={18} strokeWidth={1.75} className="hidden dark:block" />

@@ -199,3 +199,6 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
   article a:active, article button:active { opacity: .85; }
 }
 .safe-b { padding-bottom: env(safe-area-inset-bottom); }
+
+/* Hindi / English: pages carry both texts; the class on <html> (set before first paint) picks one. */
+html.lang-en .l-hi, html:not(.lang-en) .l-en { display: none !important; }

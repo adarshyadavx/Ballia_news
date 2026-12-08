@@ -7,6 +7,8 @@ import { TodayHindi } from "./today-hindi";
 import { Logo } from "./logo";
 import { NavLinks } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
+import { LangToggle } from "./lang-toggle";
+import { L } from "@/lib/i18n";
 
 type Cat = { name: string; slug: string };
 
@@ -19,12 +21,13 @@ export function HeaderView({ categories }: { categories: Cat[] }) {
           <div className="flex items-center gap-1.5">
             <span className="mr-3 hidden text-sm text-muted-foreground lg:block"><TodayHindi /></span>
             {config.features.search && (
-              <Link href="/search" aria-label="खोजें"
+              <Link href="/search" aria-label="खोजें / Search"
                 className="flex size-12 items-center justify-center gap-2 rounded-full text-foreground transition-colors active:bg-foreground/10 md:h-9 md:w-56 md:justify-start md:border md:bg-muted/50 md:px-3 md:text-sm md:text-muted-foreground md:hover:border-foreground/20 md:hover:bg-muted md:hover:text-foreground">
                 <Search size={22} strokeWidth={1.75} className="md:size-4" />
-                <span className="hidden md:inline">खबर खोजें…</span>
+                <span className="hidden md:inline"><L hi="खबर खोजें…" en="Search news…" /></span>
               </Link>
             )}
+            <LangToggle className="ml-1 max-md:h-9 max-md:px-2.5" />
             {config.site.darkMode && <div className="hidden md:block"><ThemeToggle /></div>}
           </div>
         </div>

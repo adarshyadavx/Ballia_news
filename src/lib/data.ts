@@ -151,13 +151,13 @@ async function getVideoRows(limit: number): Promise<NewsItem[]> {
   ));
 }
 
-export async function getBreaking(): Promise<{ headline: string; slug: string }[]> {
+export async function getBreaking(): Promise<{ headline: string; headline_en?: string | null; slug: string }[]> {
   await connection(); // uses the current time below
   const cutoff = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
   const rows = await safe(
-    publicClient().from("news").select("headline,slug").eq("status", "published").eq("is_breaking", true)
+    publicClient().from("news").select("headline,headline_en,slug").eq("status", "published").eq("is_breaking", true)
       .gte("breaking_set_at", cutoff).order("breaking_set_at", { ascending: false }).limit(8),
-    [] as { headline: string; slug: string }[],
+    [] as { headline: string; headline_en: string | null; slug: string }[],
   );
   return rows.length || !(await sampleMode()) ? rows : sampleNews.filter((n) => n.is_breaking).map((n) => ({ headline: n.headline, slug: n.slug }));
 }
@@ -167,7 +167,7 @@ export async function searchNews(term: string, limit = 30): Promise<NewsItem[]> 
   if (!q) return [];
   const rows = dress(await safe(
     publicClient().from("news").select(SELECT).eq("status", "published")
-      .or(`headline.ilike.%${q}%,summary.ilike.%${q}%,tags.cs.{${q.replace(/[{}"]/g, "")}}`)
+      .or(`headline.ilike.%${q}%,summary.ilike.%${q}%,headline_en.ilike.%${q}%,summary_en.ilike.%${q}%,tags.cs.{${q.replace(/[{}"]/g, "")}}`)
       .order("published_at", { ascending: false }).limit(limit),
     [] as NewsItem[],
   ));

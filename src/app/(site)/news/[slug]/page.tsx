@@ -9,7 +9,8 @@ import { getLatest, getNewsBySlug, getRelated } from "@/lib/data";
 import { decodeParam, youtubeId } from "@/lib/slug";
 import { hindiDateTime } from "@/lib/dates";
 import { newsJsonLd, newsMeta } from "@/lib/seo";
-import { areaByName } from "@/lib/places";
+import { areaByName, categoryEn } from "@/lib/places";
+import { L, LHtml } from "@/lib/i18n";
 import { NewsImage } from "@/components/news/news-image";
 import { NewsCard, SectionTitle } from "@/components/news/news-card";
 import { ShareButtons, ShareFab } from "@/components/news/share-buttons";
@@ -40,6 +41,8 @@ async function NewsPageContent({ params }: Props) {
   ]);
   const latestOther = latest.filter((n) => n.id !== news.id).slice(0, 5);
   const [before, after] = splitAfter(news.content, config.ads.nativeBanner.articleAfterParagraph);
+  // English text split at the same point; null when the story has no English version.
+  const [beforeEn, afterEn] = news.content_en ? splitAfter(news.content_en, config.ads.nativeBanner.articleAfterParagraph) : [null, null];
   const vid = youtubeId(news.youtube_url);
   const updated = news.published_at && new Date(news.updated_at).getTime() - new Date(news.published_at).getTime() > 5 * 60 * 1000;
 
@@ -50,16 +53,16 @@ async function NewsPageContent({ params }: Props) {
 
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
         <article className="min-w-0 lg:col-span-8">
-          <nav aria-label="पथ" className="mb-5 flex items-center gap-1.5 text-sm text-muted-foreground">
-            <Link href="/" className="transition-colors hover:text-foreground">मुख्य पृष्ठ</Link>
+          <nav aria-label="पथ / Breadcrumb" className="mb-5 flex items-center gap-1.5 text-sm text-muted-foreground">
+            <Link href="/" className="transition-colors hover:text-foreground"><L hi="मुख्य पृष्ठ" en="Home" /></Link>
             {news.category && <>
               <ChevronRight size={14} aria-hidden />
-              <Link href={`/category/${news.category.slug}`} className="transition-colors hover:text-foreground">{news.category.name}</Link>
+              <Link href={`/category/${news.category.slug}`} className="transition-colors hover:text-foreground"><L hi={news.category.name} en={categoryEn(news.category.slug)} /></Link>
             </>}
           </nav>
 
-          <h1 className="text-[1.75rem] leading-[1.45] font-bold tracking-tight sm:text-4xl sm:leading-[1.4]">{news.headline}</h1>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{news.summary}</p>
+          <h1 className="text-[1.75rem] leading-[1.45] font-bold tracking-tight sm:text-4xl sm:leading-[1.4]"><L hi={news.headline} en={news.headline_en} /></h1>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground"><L hi={news.summary} en={news.summary_en} /></p>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y py-4">
             <div className="flex items-center gap-3">
@@ -67,13 +70,13 @@ async function NewsPageContent({ params }: Props) {
                 {(news.writer_name || config.site.name).charAt(0)}
               </span>
               <div className="text-sm leading-snug">
-                <div className="font-semibold">{news.writer_name || config.site.name}</div>
+                <div className="font-semibold">{news.writer_name && news.writer_name !== config.site.name ? news.writer_name : <L hi={config.site.name} en={config.site.nameEnglish} />}</div>
                 <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-muted-foreground">
-                  {news.published_at && <span className="inline-flex items-center gap-1"><Clock size={13} /> {hindiDateTime(news.published_at)}</span>}
+                  {news.published_at && <span className="inline-flex items-center gap-1"><Clock size={13} /> <L hi={hindiDateTime(news.published_at)} en={hindiDateTime(news.published_at, "en")} /></span>}
                   {news.area && (areaByName(news.area)
-                    ? <Link href={`/area/${areaByName(news.area)!.slug}`} className="inline-flex items-center gap-1 hover:text-foreground hover:underline"><MapPin size={13} /> {news.area}</Link>
+                    ? <Link href={`/area/${areaByName(news.area)!.slug}`} className="inline-flex items-center gap-1 hover:text-foreground hover:underline"><MapPin size={13} /> <L hi={news.area} en={areaByName(news.area)!.en} /></Link>
                     : <span className="inline-flex items-center gap-1"><MapPin size={13} /> {news.area}</span>)}
-                  {updated && <span>अपडेट: {hindiDateTime(news.updated_at)}</span>}
+                  {updated && <span><L hi={`अपडेट: ${hindiDateTime(news.updated_at)}`} en={`Updated: ${hindiDateTime(news.updated_at, "en")}`} /></span>}
                 </div>
               </div>
             </div>
@@ -87,14 +90,14 @@ async function NewsPageContent({ params }: Props) {
           </figure>
 
           <div className="article mt-8 text-[1.0625rem] leading-[1.95] sm:text-lg sm:leading-[2]">
-            <div dangerouslySetInnerHTML={{ __html: before }} />
+            <LHtml hi={before} en={beforeEn} />
             {after && <AdSlot slot="native" />}
-            {after && <div dangerouslySetInnerHTML={{ __html: after }} />}
+            {after && <LHtml hi={after} en={afterEn} />}
           </div>
 
           {vid && (
             <div className="my-8 aspect-video w-full overflow-hidden rounded-2xl border">
-              <iframe className="h-full w-full" loading="lazy" title="वीडियो"
+              <iframe className="h-full w-full" loading="lazy" title="वीडियो / Video"
                 src={`https://www.youtube-nocookie.com/embed/${vid}`} allowFullScreen />
             </div>
           )}
@@ -102,7 +105,7 @@ async function NewsPageContent({ params }: Props) {
           {news.is_auto && news.source_names && news.source_names.length > 0 && (
             <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-muted/40 px-4 py-3 text-sm">
               <p className="text-muted-foreground">
-                स्रोत:{" "}
+                <L hi="स्रोत:" en="Source:" />{" "}
                 {news.source_names.map((name, i) => (
                   <span key={name + i}>
                     {i > 0 && ", "}
@@ -113,7 +116,7 @@ async function NewsPageContent({ params }: Props) {
                 ))}
               </p>
               <a href={`mailto:${config.contact.email}?subject=${encodeURIComponent(`गलती बताएं: ${news.headline}`)}&body=${encodeURIComponent(`${config.site.url}/news/${news.slug}\n\n`)}`}
-                className="inline-flex min-h-10 items-center font-medium text-primary hover:underline">गलती बताएं</a>
+                className="inline-flex min-h-10 items-center font-medium text-primary hover:underline"><L hi="गलती बताएं" en="Report an error" /></a>
             </div>
           )}
 
@@ -131,7 +134,7 @@ async function NewsPageContent({ params }: Props) {
 
           {related.length > 0 && (
             <section className="mt-14">
-              <SectionTitle>संबंधित खबरें</SectionTitle>
+              <SectionTitle><L hi="संबंधित खबरें" en="Related news" /></SectionTitle>
               <div className="grid gap-6 sm:grid-cols-2">
                 {related.slice(0, 4).map((n) => <NewsCard key={n.id} item={n} />)}
               </div>
@@ -142,7 +145,7 @@ async function NewsPageContent({ params }: Props) {
         <aside className="lg:col-span-4">
           <div className="space-y-8 lg:sticky lg:top-32">
             <section className="rounded-2xl border bg-card p-6 shadow-[var(--shadow-soft)]">
-              <h2 className="mb-4 text-lg font-bold tracking-tight">ताज़ा खबरें</h2>
+              <h2 className="mb-4 text-lg font-bold tracking-tight"><L hi="ताज़ा खबरें" en="Latest news" /></h2>
               {latestOther.map((n) => <NewsCard key={n.id} item={n} variant="text" />)}
             </section>
             <AdSlot slot="sidebar" />

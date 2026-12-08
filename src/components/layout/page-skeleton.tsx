@@ -1,6 +1,6 @@
 export function PageSkeleton() {
   return (
-    <div className="shell animate-pulse py-6 md:py-10" aria-busy="true" aria-label="लोड हो रहा है">
+    <div className="shell animate-pulse py-6 md:py-10" aria-busy="true" aria-label="लोड हो रहा है / Loading">
       <div className="aspect-[16/10] w-full rounded-3xl bg-muted md:aspect-[16/7]" />
       <div className="mt-5 h-6 w-4/5 rounded-full bg-muted" />
       <div className="mt-3 h-4 w-1/2 rounded-full bg-muted" />

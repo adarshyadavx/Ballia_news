@@ -9,7 +9,7 @@ export function LogoMark({ size = 44, className = "" }: { size?: number; classNa
 
 export function Logo({ size = 44, tagline = false }: { size?: number; tagline?: boolean }) {
   return (
-    <Link href="/" aria-label={`${config.site.name} - मुख्य पृष्ठ`} className="group flex min-h-12 items-center gap-2.5 md:gap-3">
+    <Link href="/" aria-label={`${config.site.name} - मुख्य पृष्ठ / Home`} className="group flex min-h-12 items-center gap-2.5 md:gap-3">
       <LogoMark size={size} className="transition-transform duration-300 group-hover:scale-105" />
       <span className="flex flex-col leading-none">
         <span className="text-lg font-bold md:text-[1.35rem] tracking-tight text-foreground">{config.site.name}</span>

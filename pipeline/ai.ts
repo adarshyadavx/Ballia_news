@@ -23,7 +23,7 @@ export async function filterItem(cfg: AutoCfg, item: { title: string; snippet: s
   return rel;
 }
 
-export type Written = { headline: string; summary: string; body: string; breaking: boolean };
+export type Written = { headline: string; summary: string; body: string; breaking: boolean; headline_en?: string; summary_en?: string; body_en?: string };
 
 export async function writeStory(cfg: AutoCfg, input: { title: string; snippet: string; text: string; sources: string[]; problems?: string[] }) {
   const { min, max } = cfg.wordCount;
@@ -34,8 +34,10 @@ export async function writeStory(cfg: AutoCfg, input: { title: string; snippet: 
     `5) never call an accused person guilty; 6) do not write the source line, it is added separately.`,
     `Source headline: ${input.title}\nSnippet: ${input.snippet}\nSource text:\n${input.text || "(not available, use the headline and snippet only)"}\nPublishers: ${input.sources.join(", ")}\n\n` +
     `JSON keys: headline (Hindi, max 70 characters), summary (Hindi, one line, max 180 characters), body (Hindi, ${min}-${max} words, plain paragraphs separated by a blank line), ` +
-    `breaking (true only for a major emergency or disaster). Cover who, what, where, when, why and background in separate short paragraphs, using every relevant fact in the source text.` +
-    (input.problems?.length ? `\n\nA fact checker rejected an earlier draft. Do not repeat these errors:\n- ${input.problems.join("\n- ")}` : ""), 4000, attempts);
+    `breaking (true only for a major emergency or disaster). Cover who, what, where, when, why and background in separate short paragraphs, using every relevant fact in the source text. ` +
+    `Also give an English version with the same facts and paragraphs: headline_en (max 80 characters), summary_en (one line, max 200 characters), body_en (paragraphs separated by a blank line). ` +
+    `Use the usual English spelling of places (Ballia, Bansdih, Rasra, Belthara Road, Sikandarpur, Bairia).` +
+    (input.problems?.length ? `\n\nA fact checker rejected an earlier draft. Do not repeat these errors:\n- ${input.problems.join("\n- ")}` : ""), 6000, attempts);
   const main = modelFor(cfg, "write"), spare = modelFor(cfg, "filter");
   try { return await write(main, main === spare ? undefined : 1); }
   catch (e) {

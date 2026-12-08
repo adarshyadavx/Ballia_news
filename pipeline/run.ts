@@ -10,6 +10,9 @@ import { checkStory, filterItem, localSafety, wordOk, writeStory } from "./ai";
 import { buildBrief, pickBrief } from "./digest";
 import { pickImage } from "./images";
 
+// Paragraphs separated by blank lines -> <p> tags (text only, so "<" is escaped).
+const toHtml = (body: string) => body.split(/\n\s*\n/).map((p) => `<p>${p.trim().replace(/</g, "&lt;")}</p>`).join("");
+
 const mode = (process.argv.find((a) => a.startsWith("--mode="))?.split("=")[1] ?? "run") as "collect" | "draft" | "run";
 const force = process.argv.includes("--force");
 const maxArg = Number(process.argv.find((a) => a.startsWith("--max="))?.split("=")[1]) || 0;
@@ -66,7 +69,7 @@ async function main() {
         if (error) errors.push(`seen_items: ${error.message}`);
       };
       try {
-        let story: { headline: string; summary: string; html: string; breaking: boolean; writer: string };
+        let story: { headline: string; summary: string; html: string; breaking: boolean; writer: string; headlineEn?: string; summaryEn?: string; htmlEn?: string };
         let meta: { category: string; area: string; tags: string[]; keywords: string; photoCategory?: string };
         let sources: { name: string; url: string }[];
         let confidence: number | null = null;
@@ -124,7 +127,9 @@ async function main() {
           confidence = check?.confidence ?? null;
           story = {
             headline: written.headline, summary: written.summary, breaking: written.breaking, writer: baseConfig.site.name,
-            html: written.body.split(/\n\s*\n/).map((p) => `<p>${p.trim().replace(/</g, "&lt;")}</p>`).join(""),
+            html: toHtml(written.body),
+            // English version from the same answer; skipped when the model left it out.
+            ...(written.headline_en && written.body_en ? { headlineEn: written.headline_en, summaryEn: written.summary_en ?? "", htmlEn: toHtml(written.body_en) } : {}),
           };
           meta = { category: rel.category, area: rel.area, tags: rel.tags ?? [], keywords: rel.english_keywords ?? "" };
         }
@@ -141,6 +146,7 @@ async function main() {
 
         const { error } = await supabase.from("news").insert({
           headline: story.headline.slice(0, 120), slug: makeSlug(story.headline), summary: story.summary.slice(0, 290), content: story.html,
+          ...(story.htmlEn ? { headline_en: story.headlineEn!.slice(0, 140), summary_en: story.summaryEn!.slice(0, 320), content_en: story.htmlEn } : {}),
           main_image: img.url, image_caption: img.card ? null : `${cfg.images.caption} · ${img.credit}`, category_id,
           area: meta.area || null, tags: meta.tags, writer_name: story.writer,
           is_breaking: publish && cfg.autoBreaking && story.breaking, is_featured: false,

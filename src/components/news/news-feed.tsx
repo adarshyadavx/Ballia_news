@@ -5,6 +5,7 @@ import { AdSlot } from "@/components/ads/ad-slot";
 import { Button } from "@/components/ui/button";
 import { config } from "@/lib/config";
 import type { NewsItem } from "@/lib/data";
+import { L } from "@/lib/i18n";
 
 // List of stories with "Load more" and native ads after every N stories.
 export function NewsFeed({ initial, pageSize, categorySlug, areaSlug, adEvery, maxAds }: {
@@ -46,7 +47,7 @@ export function NewsFeed({ initial, pageSize, categorySlug, areaSlug, adEvery, m
       {!done && (
         <div className="mt-8 text-center">
           <Button onClick={more} disabled={loading} variant="outline" size="lg">
-            {loading ? "लोड हो रहा है…" : "और खबरें देखें"}
+            {loading ? <L hi="लोड हो रहा है…" en="Loading…" /> : <L hi="और खबरें देखें" en="More news" />}
           </Button>
         </div>
       )}

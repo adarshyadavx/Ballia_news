@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 
 // Material-style modal bottom sheet: scrim, drag handle, swipe down or Esc to close.
-export function BottomSheet({ open, onClose, title, children }: {
-  open: boolean; onClose: () => void; title: string; children: React.ReactNode;
+export function BottomSheet({ open, onClose, title, label, children }: {
+  open: boolean; onClose: () => void; title: React.ReactNode; label: string; children: React.ReactNode;
 }) {
   const [dy, setDy] = useState(0);
   const [drag, setDrag] = useState(false);
@@ -20,8 +20,8 @@ export function BottomSheet({ open, onClose, title, children }: {
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-[70] md:hidden" role="dialog" aria-modal="true" aria-label={title}>
-      <button aria-label="बंद करें" onClick={onClose} className="scrim absolute inset-0 bg-black/40" />
+    <div className="fixed inset-0 z-[70] md:hidden" role="dialog" aria-modal="true" aria-label={label}>
+      <button aria-label="बंद करें / Close" onClick={onClose} className="scrim absolute inset-0 bg-black/40" />
       <div className="sheet absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-[28px] bg-card pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl"
         style={{ transform: dy ? `translateY(${dy}px)` : undefined, transition: drag ? "none" : "transform .25s ease" }}>
         <div className="sticky top-0 z-10 touch-none bg-card pt-3 pb-2"

@@ -13,7 +13,8 @@
     "pipeline:housekeeping": "tsx --env-file-if-exists=.env.local pipeline/housekeeping.ts",
     "pipeline:commons": "tsx --env-file-if-exists=.env.local pipeline/seed-commons.ts",
     "pipeline:images": "tsx --env-file-if-exists=.env.local pipeline/refresh-images.ts",
-    "pipeline:cards": "tsx --env-file-if-exists=.env.local pipeline/make-cards.ts"
+    "pipeline:cards": "tsx --env-file-if-exists=.env.local pipeline/make-cards.ts",
+    "pipeline:translate": "tsx --env-file-if-exists=.env.local pipeline/translate.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

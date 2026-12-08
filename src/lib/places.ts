@@ -14,6 +14,12 @@ export type Area = (typeof AREAS)[number];
 export const areaBySlug = (slug: string) => AREAS.find((a) => a.slug === slug);
 export const areaByName = (name?: string | null) => AREAS.find((a) => a.name === name);
 
+const CATEGORY_EN: Record<string, string> = {
+  "ballia-city": "Ballia City", tehsil: "Tehsils", crime: "Crime", politics: "Politics", education: "Education",
+  sports: "Sports", agriculture: "Agriculture", culture: "Religion & Culture", jobs: "Jobs", "uttar-pradesh": "Uttar Pradesh",
+};
+export const categoryEn = (slug: string) => CATEGORY_EN[slug] ?? null;
+
 const CATEGORY_SEO: Record<string, { title: string; description: string }> = {
   "ballia-city": { title: "बलिया शहर की ताज़ा खबरें (Ballia City News)", description: "बलिया शहर की ताज़ा खबरें: नगर पालिका, प्रशासन, सड़क, बिजली, पानी और शहर की हर बड़ी-छोटी हिंदी न्यूज़। Ballia city news in Hindi." },
   tehsil: { title: "बलिया की तहसीलों की खबरें (Ballia Tehsil News)", description: "बांसडीह, रसड़ा, बेल्थरा रोड, सिकंदरपुर, बैरिया और बलिया सदर तहसील की ताज़ा खबरें। Ballia tehsil and village news in Hindi." },

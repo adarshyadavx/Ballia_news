@@ -3,6 +3,8 @@ import { ArrowRight, Play } from "lucide-react";
 import { NewsImage } from "./news-image";
 import { TimeAgo } from "./time-ago";
 import type { NewsItem } from "@/lib/data";
+import { L } from "@/lib/i18n";
+import { categoryEn } from "@/lib/places";
 
 type Variant = "hero" | "card" | "row" | "text";
 
@@ -11,7 +13,7 @@ export function CategoryTag({ item }: { item: NewsItem }) {
   return (
     <Link href={`/category/${item.category.slug}`}
       className="text-[0.8rem] font-semibold text-primary transition-opacity hover:opacity-75">
-      {item.category.name}
+      <L hi={item.category.name} en={categoryEn(item.category.slug)} />
     </Link>
   );
 }
@@ -38,7 +40,7 @@ export function NewsCard({ item, variant = "card", priority = false, play = fals
       <article className="group border-b py-4 first:pt-0 last:border-0 last:pb-0">
         <Meta item={item} />
         <h3 className="mt-1.5 text-[1.02rem] leading-snug font-semibold">
-          <Link href={href} className={`${titleLink}`}>{item.headline}</Link>
+          <Link href={href} className={`${titleLink}`}><L hi={item.headline} en={item.headline_en} /></Link>
         </h3>
       </article>
     );
@@ -53,9 +55,9 @@ export function NewsCard({ item, variant = "card", priority = false, play = fals
         <div className="min-w-0 flex-1">
           <Meta item={item} />
           <h3 className="mt-1.5 text-[1.05rem] leading-snug font-semibold sm:text-xl sm:leading-snug">
-            <Link href={href} className={titleLink}>{item.headline}</Link>
+            <Link href={href} className={titleLink}><L hi={item.headline} en={item.headline_en} /></Link>
           </h3>
-          <p className="mt-2 hidden text-[0.95rem] leading-relaxed text-muted-foreground sm:line-clamp-2 sm:block">{item.summary}</p>
+          <p className="mt-2 hidden text-[0.95rem] leading-relaxed text-muted-foreground sm:line-clamp-2 sm:block"><L hi={item.summary} en={item.summary_en} /></p>
         </div>
       </article>
     );
@@ -79,9 +81,9 @@ export function NewsCard({ item, variant = "card", priority = false, play = fals
       <div className={hero ? "mt-5" : "mt-3.5"}>
         <Meta item={item} />
         <h3 className={`mt-2 font-bold tracking-tight ${hero ? "text-2xl leading-[1.4] sm:text-[1.9rem] sm:leading-[1.4]" : "text-[1.02rem] leading-snug font-semibold"}`}>
-          <Link href={href} className={titleLink}>{item.headline}</Link>
+          <Link href={href} className={titleLink}><L hi={item.headline} en={item.headline_en} /></Link>
         </h3>
-        {hero && <p className="mt-3 line-clamp-2 text-base leading-relaxed text-muted-foreground">{item.summary}</p>}
+        {hero && <p className="mt-3 line-clamp-2 text-base leading-relaxed text-muted-foreground"><L hi={item.summary} en={item.summary_en} /></p>}
       </div>
     </article>
   );
@@ -96,7 +98,7 @@ export function SectionTitle({ children, href }: { children: React.ReactNode; hr
       </h2>
       {href && (
         <Link href={href} className="group/all inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
-          सभी देखें <ArrowRight size={14} className="transition-transform group-hover/all:translate-x-0.5" />
+          <L hi="सभी देखें" en="See all" /> <ArrowRight size={14} className="transition-transform group-hover/all:translate-x-0.5" />
         </Link>
       )}
     </div>
