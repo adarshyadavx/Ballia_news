@@ -16,13 +16,48 @@ function shareImage(src: string | null | undefined) {
   return { url: absolute(own ? src : "/share.jpg"), isLogo: !own };
 }
 
-export function pageMeta(title: string, description: string, path: string): Metadata {
+// `absolute` skips the "| बलिया न्यूज़" ending, for titles that already start with the site name.
+export function pageMeta(title: string, description: string, path: string, absoluteTitle = false): Metadata {
+  const logo = { url: absolute("/share.jpg"), width: 800, height: 800, alt: config.site.name };
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: `${siteUrl()}${path}` },
-    openGraph: { title, description, url: `${siteUrl()}${path}`, siteName: config.site.name, locale: "hi_IN", type: "website" },
+    openGraph: { title, description, url: `${siteUrl()}${path}`, siteName: config.site.name, locale: "hi_IN", type: "website", images: [logo] },
+    twitter: { card: "summary", title, description, images: [logo.url] },
   };
+}
+
+// Tells Google who publishes the site and lets it show a search box for the site.
+export function siteJsonLd() {
+  const sameAs = Object.values(config.social).filter(Boolean);
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "NewsMediaOrganization",
+      "@id": `${siteUrl()}/#org`,
+      name: config.site.name,
+      alternateName: [config.site.nameEnglish, "बलिया न्यूज", "ballianews.live"],
+      url: siteUrl(),
+      logo: { "@type": "ImageObject", url: absolute(config.site.logo), width: 512, height: 512 },
+      email: config.contact.email,
+      areaServed: { "@type": "AdministrativeArea", name: "बलिया जिला, उत्तर प्रदेश (Ballia district, Uttar Pradesh)" },
+      address: { "@type": "PostalAddress", addressLocality: "Ballia", addressRegion: "Uttar Pradesh", addressCountry: "IN" },
+      inLanguage: "hi",
+      ...(sameAs.length ? { sameAs } : {}),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": `${siteUrl()}/#website`,
+      name: config.site.name,
+      alternateName: config.site.nameEnglish,
+      url: siteUrl(),
+      inLanguage: "hi",
+      publisher: { "@id": `${siteUrl()}/#org` },
+      potentialAction: { "@type": "SearchAction", target: `${siteUrl()}/search?q={search_term_string}`, "query-input": "required name=search_term_string" },
+    },
+  ];
 }
 
 export function newsMeta(n: NewsItem): Metadata {
@@ -52,7 +87,8 @@ export function newsJsonLd(n: NewsItem) {
     datePublished: n.published_at,
     dateModified: n.updated_at,
     author: { "@type": "Person", name: n.writer_name || config.site.name },
-    publisher: { "@type": "Organization", name: config.site.name, logo: { "@type": "ImageObject", url: absolute(config.site.logo) } },
+    publisher: { "@type": "NewsMediaOrganization", "@id": `${siteUrl()}/#org`, name: config.site.name, logo: { "@type": "ImageObject", url: absolute(config.site.logo) } },
+    ...(n.area ? { contentLocation: { "@type": "Place", name: `${n.area}, बलिया, उत्तर प्रदेश` } } : {}),
     mainEntityOfPage: `${siteUrl()}/news/${n.slug}`,
   };
 }

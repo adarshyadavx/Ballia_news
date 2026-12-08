@@ -6,9 +6,14 @@ import { getCategories, getFeatured, getLatest, getMostRead, getVideoNews } from
 import { NewsCard, SectionTitle } from "@/components/news/news-card";
 import { NewsFeed } from "@/components/news/news-feed";
 import { AdSlot } from "@/components/ads/ad-slot";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, siteJsonLd } from "@/lib/seo";
 
-export const metadata = pageMeta(`${config.site.name} - ${config.site.tagline}`, config.site.tagline, "/");
+export const metadata = pageMeta(
+  `${config.site.name} (${config.site.nameEnglish}) - बलिया की ताज़ा खबरें | Ballia Latest Hindi News`,
+  "बलिया जिले की ताज़ा खबरें: बलिया सदर, बांसडीह, रसड़ा, बेल्थरा रोड, सिकंदरपुर और बैरिया से अपराध, राजनीति, शिक्षा, खेल और कृषि की हिंदी न्यूज़। Ballia news in Hindi, updated every hour.",
+  "/",
+  true,
+);
 
 async function HomePageContent() {
   const pageSize = config.homepage.latestNewsCount;
@@ -35,6 +40,8 @@ async function HomePageContent() {
 
   return (
     <main className="shell rise py-8 lg:py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()).replace(/</g, "\\u003c") }} />
+      <h1 className="sr-only">{config.site.name} ({config.site.nameEnglish}) - बलिया जिले की ताज़ा हिंदी खबरें</h1>
       {top && (
         <section aria-label="मुख्य खबर" className="grid gap-8 border-b pb-10 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-8"><NewsCard item={top} variant="hero" priority /></div>

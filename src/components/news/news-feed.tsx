@@ -7,8 +7,8 @@ import { config } from "@/lib/config";
 import type { NewsItem } from "@/lib/data";
 
 // List of stories with "Load more" and native ads after every N stories.
-export function NewsFeed({ initial, pageSize, categorySlug, adEvery, maxAds }: {
-  initial: NewsItem[]; pageSize: number; categorySlug?: string; adEvery: number; maxAds: number;
+export function NewsFeed({ initial, pageSize, categorySlug, areaSlug, adEvery, maxAds }: {
+  initial: NewsItem[]; pageSize: number; categorySlug?: string; areaSlug?: string; adEvery: number; maxAds: number;
 }) {
   const [items, setItems] = useState(initial);
   const [done, setDone] = useState(initial.length < pageSize);
@@ -19,6 +19,7 @@ export function NewsFeed({ initial, pageSize, categorySlug, adEvery, maxAds }: {
     try {
       const qs = new URLSearchParams({ offset: String(items.length), limit: String(pageSize) });
       if (categorySlug) qs.set("category", categorySlug);
+      if (areaSlug) qs.set("area", areaSlug);
       const res = await fetch(`/api/news?${qs}`);
       const next: NewsItem[] = res.ok ? await res.json() : [];
       setItems((cur) => [...cur, ...next]);

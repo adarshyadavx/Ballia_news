@@ -5,6 +5,7 @@ import { AdSlot } from "@/components/ads/ad-slot";
 import { CurrentYear } from "./current-year";
 import { Smartlink } from "@/components/ads/smartlink";
 import { Logo } from "./logo";
+import { AREAS } from "@/lib/places";
 
 type Cat = { name: string; slug: string };
 
@@ -44,6 +45,10 @@ export function FooterView({ categories }: { categories: Cat[] }) {
             </ul>
           </div>
           <div className="md:col-span-3">
+            <h3 className="text-sm font-semibold">क्षेत्र की खबरें</h3>
+            <ul className="mt-4 mb-8 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
+              {AREAS.map((a) => <li key={a.slug}><Link href={`/area/${a.slug}`} className={link}>{a.name}</Link></li>)}
+            </ul>
             <h3 className="text-sm font-semibold">जानकारी</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li><Link href="/about" className={link}>हमारे बारे में</Link></li>

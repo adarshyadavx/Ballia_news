@@ -71,8 +71,8 @@ export async function getCategory(slug: string) {
   return c && (await sampleMode()) ? { id: c.slug, name: c.name, slug: c.slug } : null;
 }
 
-export async function getLatest(opts: { offset?: number; limit?: number; categorySlug?: string } = {}): Promise<NewsItem[]> {
-  const { offset = 0, limit = 10, categorySlug } = opts;
+export async function getLatest(opts: { offset?: number; limit?: number; categorySlug?: string; area?: string } = {}): Promise<NewsItem[]> {
+  const { offset = 0, limit = 10, categorySlug, area } = opts;
   let q = publicClient()
     .from("news")
     .select(categorySlug ? SELECT_INNER : SELECT)
@@ -80,8 +80,10 @@ export async function getLatest(opts: { offset?: number; limit?: number; categor
     .order("published_at", { ascending: false })
     .range(offset, offset + limit - 1);
   if (categorySlug) q = q.eq("category.slug", categorySlug);
+  if (area) q = q.eq("area", area);
   const rows = dress(await safe(q as unknown as PromiseLike<{ data: NewsItem[] | null; error: { message: string } | null }>, [] as NewsItem[]));
   if (rows.length || !(await sampleMode())) return rows;
+  if (area) return [];
   const pool = categorySlug ? sampleNews.filter((n) => n.category?.slug === categorySlug) : sampleNews;
   return pool.slice(offset, offset + limit);
 }
@@ -176,8 +178,8 @@ export async function searchNews(term: string, limit = 30): Promise<NewsItem[]> 
 
 export async function getSitemapRows() {
   return safe(
-    publicClient().from("news").select("slug,updated_at").eq("status", "published")
+    publicClient().from("news").select("slug,headline,published_at,updated_at").eq("status", "published")
       .order("published_at", { ascending: false }).limit(1000),
-    [] as { slug: string; updated_at: string }[],
+    [] as { slug: string; headline: string; published_at: string; updated_at: string }[],
   );
 }

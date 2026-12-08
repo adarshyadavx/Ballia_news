@@ -9,6 +9,7 @@ import { getLatest, getNewsBySlug, getRelated } from "@/lib/data";
 import { decodeParam, youtubeId } from "@/lib/slug";
 import { hindiDateTime } from "@/lib/dates";
 import { newsJsonLd, newsMeta } from "@/lib/seo";
+import { areaByName } from "@/lib/places";
 import { NewsImage } from "@/components/news/news-image";
 import { NewsCard, SectionTitle } from "@/components/news/news-card";
 import { ShareButtons, ShareFab } from "@/components/news/share-buttons";
@@ -69,7 +70,9 @@ async function NewsPageContent({ params }: Props) {
                 <div className="font-semibold">{news.writer_name || config.site.name}</div>
                 <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-muted-foreground">
                   {news.published_at && <span className="inline-flex items-center gap-1"><Clock size={13} /> {hindiDateTime(news.published_at)}</span>}
-                  {news.area && <span className="inline-flex items-center gap-1"><MapPin size={13} /> {news.area}</span>}
+                  {news.area && (areaByName(news.area)
+                    ? <Link href={`/area/${areaByName(news.area)!.slug}`} className="inline-flex items-center gap-1 hover:text-foreground hover:underline"><MapPin size={13} /> {news.area}</Link>
+                    : <span className="inline-flex items-center gap-1"><MapPin size={13} /> {news.area}</span>)}
                   {updated && <span>अपडेट: {hindiDateTime(news.updated_at)}</span>}
                 </div>
               </div>

@@ -7,6 +7,7 @@ import { config } from "@/lib/config";
 import { getCategories, getCategory, getLatest } from "@/lib/data";
 import { decodeParam } from "@/lib/slug";
 import { pageMeta } from "@/lib/seo";
+import { categorySeo } from "@/lib/places";
 import { NewsFeed } from "@/components/news/news-feed";
 import { AdSlot } from "@/components/ads/ad-slot";
 
@@ -17,7 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const slug = decodeParam((await params).slug);
   const cat = await getCategory(slug);
   if (!cat) return { title: "श्रेणी नहीं मिली" };
-  return pageMeta(`${cat.name} समाचार`, `${config.site.name} पर ${cat.name} की ताज़ा खबरें`, `/category/${cat.slug}`);
+  const seo = categorySeo(cat.slug, cat.name);
+  return pageMeta(seo.title, seo.description, `/category/${cat.slug}`);
 }
 
 async function CategoryPageContent({ params }: Props) {
@@ -31,7 +33,7 @@ async function CategoryPageContent({ params }: Props) {
       <header className="mb-10 border-b pb-8">
         <p className="text-sm font-medium text-primary">श्रेणी</p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">{cat.name}</h1>
-        <p className="mt-2 text-muted-foreground">{config.site.name} पर {cat.name} की ताज़ा खबरें</p>
+        <p className="mt-2 max-w-2xl text-muted-foreground">{categorySeo(cat.slug, cat.name).description}</p>
       </header>
 
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
