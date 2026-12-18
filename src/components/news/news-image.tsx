@@ -9,7 +9,9 @@ export function NewsImage({ src, alt, priority = false, sizes = "(min-width: 102
     <div className={`relative w-full overflow-hidden bg-muted ring-1 ring-foreground/5 ${ratio} ${className}`}>
       {/* `priority` is deprecated in Next.js 16; `preload` + eager loading is the replacement for the top photo. */}
       <Image src={url} alt={alt} fill sizes={sizes} preload={priority} loading={priority ? "eager" : "lazy"}
-        unoptimized={url.endsWith(".svg")}
+        // Story pictures load straight from storage: they are already web-sized (cards are ~75 KB), and the
+        // free Vercel plan's monthly image-resizing allowance runs out, after which new pictures fail (HTTP 402).
+        unoptimized={url.endsWith(".svg") || /^https?:\/\//.test(url)}
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
     </div>
   );

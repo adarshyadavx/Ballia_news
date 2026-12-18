@@ -18,7 +18,7 @@ export function DirectAd({ seed = "", className = "" }: { seed?: string; classNa
       <div className="mb-1.5 text-center text-[11px] text-muted-foreground/80"><L hi="प्रायोजित / Sponsored" en="Sponsored" /></div>
       <a href={ad.link} target="_blank" rel="sponsored nofollow noopener noreferrer"
         className="mx-auto block max-w-sm overflow-hidden rounded-2xl ring-1 ring-foreground/10 transition-transform hover:scale-[1.01] active:scale-[0.99]">
-        <Image src={ad.image} alt={ad.alt} width={900} height={900} sizes="(min-width: 1024px) 340px, 384px" className="h-auto w-full" />
+        <Image src={ad.image} alt={ad.alt} width={900} height={900} unoptimized className="h-auto w-full" />
       </a>
     </aside>
   );
