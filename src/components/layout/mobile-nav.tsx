@@ -2,12 +2,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Home, LayoutGrid, Search, Menu, Info, Mail, ShieldCheck, Moon, ChevronRight } from "lucide-react";
+import { Home, LayoutGrid, Search, Menu, Info, Mail, ShieldCheck, Moon, ChevronRight, UserRound } from "lucide-react";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { toggleTheme } from "./theme-toggle";
 import { config } from "@/lib/config";
 import { L } from "@/lib/i18n";
 import { categoryEn } from "@/lib/places";
+import { inApp } from "@/components/ads/in-app";
 
 type Cat = { name: string; slug: string };
 type Sheet = "cats" | "more" | null;
@@ -17,6 +18,8 @@ const rowCls = "flex min-h-14 w-full cursor-pointer items-center gap-4 rounded-2
 export function MobileNav({ categories }: { categories: Cat[] }) {
   const pathname = decodeURIComponent(usePathname() || "/");
   const [sheet, setSheet] = useState<Sheet>(null);
+  const [app, setApp] = useState(false);
+  useEffect(() => setApp(inApp()), []);
   useEffect(() => setSheet(null), [pathname]);
 
   const tabs: { key: string; label: string; en: string; icon: typeof Home; href?: string; active: boolean; onClick?: () => void }[] = [
@@ -68,6 +71,7 @@ export function MobileNav({ categories }: { categories: Cat[] }) {
 
       <BottomSheet open={sheet === "more"} onClose={() => setSheet(null)} title={<L hi={config.site.name} en={config.site.nameEnglish} />} label={config.site.name}>
         <ul>
+          {app && <li><Link href="/account" className={rowCls}><UserRound size={22} strokeWidth={1.75} className="text-muted-foreground" /> <L hi="मेरा खाता / साइन-इन" en="My account / Sign in" /></Link></li>}
           <li><Link href="/about" className={rowCls}><Info size={22} strokeWidth={1.75} className="text-muted-foreground" /> <L hi="हमारे बारे में" en="About us" /></Link></li>
           <li><Link href="/contact" className={rowCls}><Mail size={22} strokeWidth={1.75} className="text-muted-foreground" /> <L hi="संपर्क करें" en="Contact" /></Link></li>
           <li><Link href="/privacy" className={rowCls}><ShieldCheck size={22} strokeWidth={1.75} className="text-muted-foreground" /> <L hi="गोपनीयता नीति और शर्तें" en="Privacy and terms" /></Link></li>

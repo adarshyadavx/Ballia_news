@@ -8,6 +8,7 @@ import { Logo } from "./logo";
 import { NavLinks } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 import { LangToggle } from "./lang-toggle";
+import { AccountLink } from "./account-link";
 import { L } from "@/lib/i18n";
 
 type Cat = { name: string; slug: string };
@@ -28,6 +29,7 @@ export function HeaderView({ categories }: { categories: Cat[] }) {
               </Link>
             )}
             <LangToggle className="ml-1 max-md:h-9 max-md:px-2.5" />
+            <AccountLink />
             {config.site.darkMode && <div className="hidden md:block"><ThemeToggle /></div>}
           </div>
         </div>

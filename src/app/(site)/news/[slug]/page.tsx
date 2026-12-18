@@ -15,6 +15,7 @@ import { NewsImage } from "@/components/news/news-image";
 import { NewsCard, SectionTitle } from "@/components/news/news-card";
 import { ShareButtons, ShareFab } from "@/components/news/share-buttons";
 import { ViewCounter } from "@/components/news/view-counter";
+import { SaveButton } from "@/components/news/save-button";
 import { AdSlot } from "@/components/ads/ad-slot";
 import { DirectAd } from "@/components/ads/direct-ad";
 
@@ -81,7 +82,10 @@ async function NewsPageContent({ params }: Props) {
                 </div>
               </div>
             </div>
-            <ShareButtons headline={news.headline} />
+            <div className="flex flex-wrap items-center gap-2">
+              <ShareButtons headline={news.headline} />
+              <SaveButton newsId={news.id} />
+            </div>
           </div>
 
           <figure className="mt-8">
