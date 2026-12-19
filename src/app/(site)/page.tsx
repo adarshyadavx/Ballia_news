@@ -5,6 +5,7 @@ import { config } from "@/lib/config";
 import { getCategories, getFeatured, getLatest, getMostRead, getVideoNews } from "@/lib/data";
 import { NewsCard, SectionTitle } from "@/components/news/news-card";
 import { NewsFeed } from "@/components/news/news-feed";
+import { getSpotlight, Spotlight } from "@/components/news/spotlight";
 import { AdSlot } from "@/components/ads/ad-slot";
 import { DirectAd } from "@/components/ads/direct-ad";
 import { pageMeta, siteJsonLd } from "@/lib/seo";
@@ -21,7 +22,7 @@ export const metadata = pageMeta(
 async function HomePageContent() {
   const pageSize = config.homepage.latestNewsCount;
   const [featured, latest, cats, mostRead, videos] = await Promise.all([
-    getFeatured(5),
+    getFeatured(6),
     getLatest({ limit: pageSize }),
     getCategories(),
     getMostRead(),
@@ -37,7 +38,9 @@ async function HomePageContent() {
     );
   }
 
-  const [top, ...rest] = featured;
+  // The spotlight story already has its own block, so it is not repeated as the top story.
+  const spot = getSpotlight();
+  const [top, ...rest] = featured.filter((n) => n.slug !== spot?.slug);
   const homeCats = cats.filter((c) => c.show_on_home);
   const catBlocks = await Promise.all(homeCats.map(async (c) => ({ c, items: await getLatest({ limit: 4, categorySlug: c.slug }) })));
 
@@ -45,6 +48,7 @@ async function HomePageContent() {
     <main className="shell rise py-8 lg:py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()).replace(/</g, "\\u003c") }} />
       <h1 className="sr-only">{config.site.name} ({config.site.nameEnglish}) - बलिया जिले की ताज़ा हिंदी खबरें</h1>
+      {spot && <Spotlight s={spot} />}
       {top && (
         <section aria-label="मुख्य खबर / Top story" className="grid gap-8 border-b pb-10 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-8"><NewsCard item={top} variant="hero" priority /></div>

@@ -100,6 +100,22 @@
     "googleTagManagerId": "GTM-5965XRQT",
     "clarityId": ""
   },
+  "homeSpotlight": {
+    "enabled": true,
+    "note": "Poster + video at the top of the home page. Set enabled to false to remove it.",
+    "slug": "सीएम-कमल-योजना-यूपी-की-महिलाओं-को-हर-महीने-आर्थिक-मदद-ऐसे-करें-आवेदन-mxsk68b53me",
+    "title": "सीएम कमल योजना: यूपी की महिलाओं को ₹20,000 की मदद, ऐसे करें आवेदन",
+    "titleEn": "CM KAMAL scheme: ₹20,000 for UP women, how to apply",
+    "text": "पात्र महिलाओं को ₹10,000 की दो किस्तें और ब्याज मुक्त लोन। पोस्टर और वीडियो में पूरी जानकारी देखें। (यह सरकारी विज्ञापन नहीं है।)",
+    "textEn": "Two instalments of ₹10,000 and interest-free loans for eligible women. See the poster and video for details. (This is not a government advertisement.)",
+    "image": "https://xgsiojpwkutwaehfgedq.supabase.co/storage/v1/object/public/news-images/media/2026/1797663206751-cm-kamal-poster.jpg",
+    "imageAlt": "सीएम कमल योजना 2026 का पोस्टर (सरकारी विज्ञापन नहीं): महिलाओं को ₹20,000 तक की आर्थिक सहायता",
+    "video": "https://xgsiojpwkutwaehfgedq.supabase.co/storage/v1/object/public/news-images/media/2026/1797663206751-cm-kamal.mp4",
+    "videoStill": "https://xgsiojpwkutwaehfgedq.supabase.co/storage/v1/object/public/news-images/media/2026/1797663206751-cm-kamal-still.jpg",
+    "button": "आवेदन करें (आधिकारिक पोर्टल)",
+    "buttonEn": "Apply (official portal)",
+    "buttonLink": "https://cmkamal.up.gov.in/Apply/Aavedan.aspx"
+  },
   "directAds": {
     "enabled": true,
     "note": "Your own ads (not Adsterra). Each ad: set enabled to false to stop it. image goes in public/ads/.",
