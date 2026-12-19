@@ -130,7 +130,7 @@
     ]
   },
   "ads": {
-    "enabled": true,
+    "enabled": false,
     "label": "प्रायोजित",
     "loadAfterContent": true,
     "excludedPages": [
