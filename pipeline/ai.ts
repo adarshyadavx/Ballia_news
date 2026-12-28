@@ -1,9 +1,11 @@
 // Steps 3, 5, 6: relevance filter, Hindi writing, safety + fact check.
 import { askJson, modelFor, words, type AutoCfg } from "./lib";
 import { baseConfig } from "./lib";
+import { AREAS } from "../src/lib/places";
 
 const cats = baseConfig.categories.map((c) => `${c.slug} (${c.name})`).join(", ");
 const areas = baseConfig.areas.join(", ");
+const towns = AREAS.map((a) => `${a.name}: ${a.towns}`).join("; ");
 
 export type Relevance = { score: number; duplicate: boolean; category: string; area: string; tags: string[]; english_keywords: string };
 
@@ -12,7 +14,7 @@ export async function filterItem(cfg: AutoCfg, item: { title: string; snippet: s
     `You screen news for a Ballia (Uttar Pradesh, India) district news site. Score how clearly the story is about Ballia district or a place inside it (${areas}).`,
     `Headline: ${item.title}\nSnippet: ${item.snippet}\nPublisher: ${item.publisher}\n\nRecently published headlines:\n${recent.slice(0, 30).map((h) => `- ${h}`).join("\n") || "(none)"}\n\n` +
     `JSON keys: score (0-100, only high if the event happens in Ballia district), duplicate (true if same event as a recent headline), ` +
-    `category (one slug of: ${cats}), area (one of: ${areas}, or ""), tags (up to 4 short Hindi tags), english_keywords (3-4 English words describing a generic stock photo for this story, no names).`);
+    `category (one slug of: ${cats}), area (the tehsil where the event happened, one of: ${areas}; main places of each tehsil: ${towns}; use "" when the tehsil is not clear or the story is about the whole district), tags (up to 4 short Hindi tags), english_keywords (3-4 English words describing a generic stock photo for this story, no names).`);
   if (rel) {
     // Some models return lists where a string is expected; keep the pipeline robust to that.
     const kw: unknown = rel.english_keywords;

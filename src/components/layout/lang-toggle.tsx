@@ -1,26 +1,12 @@
 "use client";
-import { useLayoutEffect, useSyncExternalStore } from "react";
+import { useLayoutEffect } from "react";
 import { Languages } from "lucide-react";
-
-export type Lang = "hi" | "en";
-
-const read = (): Lang => (document.documentElement.classList.contains("lang-en") ? "en" : "hi");
+import { useLang, type Lang } from "@/lib/lang";
 
 function apply(lang: Lang) {
   const root = document.documentElement;
   root.classList.toggle("lang-en", lang === "en");
   root.lang = lang;
-}
-
-function subscribe(cb: () => void) {
-  const mo = new MutationObserver(cb);
-  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-  return () => mo.disconnect();
-}
-
-// Current language, for text that CSS cannot switch (placeholders, labels).
-export function useLang(): Lang {
-  return useSyncExternalStore(subscribe, read, () => "hi");
 }
 
 export function setLang(lang: Lang) {

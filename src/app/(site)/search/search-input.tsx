@@ -1,5 +1,5 @@
 "use client";
-import { useLang } from "@/components/layout/lang-toggle";
+import { useLang } from "@/lib/lang";
 
 // The placeholder is an attribute, so CSS cannot switch it; read the language instead.
 export function SearchInput({ q, className }: { q: string; className: string }) {

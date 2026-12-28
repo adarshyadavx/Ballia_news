@@ -8,7 +8,7 @@ import { config } from "@/lib/config";
 import { getLatest, getNewsBySlug, getRelated } from "@/lib/data";
 import { decodeParam, youtubeId } from "@/lib/slug";
 import { hindiDateTime } from "@/lib/dates";
-import { newsJsonLd, newsMeta } from "@/lib/seo";
+import { breadcrumbJsonLd, newsJsonLd, newsMeta } from "@/lib/seo";
 import { areaByName, categoryEn } from "@/lib/places";
 import { L, LHtml } from "@/lib/i18n";
 import { NewsImage } from "@/components/news/news-image";
@@ -50,7 +50,7 @@ async function NewsPageContent({ params }: Props) {
 
   return (
     <main className="shell rise py-8 lg:py-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(newsJsonLd(news)).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([newsJsonLd(news), breadcrumbJsonLd(news)]).replace(/</g, "\\u003c") }} />
       <ViewCounter newsId={news.id} />
 
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">

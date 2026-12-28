@@ -200,5 +200,6 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 }
 .safe-b { padding-bottom: env(safe-area-inset-bottom); }
 
-/* Hindi / English: pages carry both texts; the class on <html> (set before first paint) picks one. */
-html.lang-en .l-hi, html:not(.lang-en) .l-en { display: none !important; }
+/* Hindi / English: the server sends Hindi only (lib/i18n.tsx). For a reader who chose English, the Hindi
+   stays invisible until the page swaps it, so it never flashes. */
+html.lang-en .l-hi { visibility: hidden; }

@@ -51,8 +51,8 @@ export function siteJsonLd() {
       "@type": "WebSite",
       "@id": `${siteUrl()}/#website`,
       name: config.site.name,
-      alternateName: config.site.nameEnglish,
-      url: siteUrl(),
+      alternateName: [config.site.nameEnglish, "बलिया न्यूज", "ballianews.live"],
+      url: `${siteUrl()}/`,
       inLanguage: "hi",
       publisher: { "@id": `${siteUrl()}/#org` },
       potentialAction: { "@type": "SearchAction", target: `${siteUrl()}/search?q={search_term_string}`, "query-input": "required name=search_term_string" },
@@ -86,9 +86,26 @@ export function newsJsonLd(n: NewsItem) {
     image: [shareImage(n.main_image).url],
     datePublished: n.published_at,
     dateModified: n.updated_at,
-    author: { "@type": "Person", name: n.writer_name || config.site.name },
+    // A story without a named reporter is by the organisation, not by a person called "बलिया न्यूज़".
+    author: !n.is_auto && n.writer_name && n.writer_name !== config.site.name
+      ? { "@type": "Person", name: n.writer_name }
+      : { "@type": "Organization", name: n.writer_name || config.site.name, ...(!n.writer_name || n.writer_name === config.site.name ? { url: `${siteUrl()}/about` } : {}) },
     publisher: { "@type": "NewsMediaOrganization", "@id": `${siteUrl()}/#org`, name: config.site.name, logo: { "@type": "ImageObject", url: absolute(config.site.logo) } },
     ...(n.area ? { contentLocation: { "@type": "Place", name: `${n.area}, बलिया, उत्तर प्रदेश` } } : {}),
     mainEntityOfPage: `${siteUrl()}/news/${n.slug}`,
+  };
+}
+
+// Home > section > story, so search results can show the path instead of the long web address.
+export function breadcrumbJsonLd(n: NewsItem) {
+  const steps = [
+    { name: "मुख्य पृष्ठ", url: `${siteUrl()}/` },
+    ...(n.category ? [{ name: n.category.name, url: `${siteUrl()}/category/${n.category.slug}` }] : []),
+    { name: n.headline, url: `${siteUrl()}/news/${encodeURIComponent(n.slug)}` },
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: steps.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, item: s.url })),
   };
 }

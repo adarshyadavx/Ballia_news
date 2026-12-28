@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/seo";
 import { L } from "@/lib/i18n";
 import { DirectAd } from "@/components/ads/direct-ad";
 
-export const metadata = pageMeta("हमारे बारे में", `${config.site.name} के बारे में जानें`, "/about");
+export const metadata = pageMeta("हमारे बारे में", `${config.site.name} के बारे में: हमारा मिशन, हमारी खबरें कैसे तैयार होती हैं, गलती कैसे बताएं और हमसे संपर्क कैसे करें।`, "/about");
 
 export default function AboutPage() {
   return (
@@ -18,8 +18,18 @@ export default function AboutPage() {
         <h2><L hi="हमारा मिशन" en="Our mission" /></h2>
         <p><L hi="शहर, तहसील और गाँव की ज़रूरी खबरें, प्रशासन और राजनीति की जानकारी, शिक्षा, खेल, कृषि और रोज़गार से जुड़ी सूचनाएँ सरल हिंदी में देना।"
           en="To report the important news of the city, tehsils and villages, along with administration, politics, education, sports, farming and jobs, in simple language." /></p>
-        <h2><L hi="संपादक" en="Editor" /></h2>
-        <p><L hi="संपादक का नाम यहाँ जोड़ें।" en="Add the editor's name here." /></p>
+        {/* Shown once a name is filled in at config.json > contact.editor */}
+        {config.contact.editor && <>
+          <h2><L hi="संपादक" en="Editor" /></h2>
+          <p>{config.contact.editor}</p>
+        </>}
+        <h2><L hi="हमारी खबरें कैसे तैयार होती हैं" en="How our stories are made" /></h2>
+        <p><L hi="हमारी कई खबरें दूसरे समाचार माध्यमों की रिपोर्ट पर आधारित होती हैं और AI की मदद से अपने शब्दों में लिखी जाती हैं। ऐसी हर खबर के नीचे मूल स्रोत का नाम और लिंक दिया जाता है।"
+          en="Many of our stories are based on reports by other news organisations and are written in our own words with the help of AI. Each of these stories names and links to its original source at the end." /></p>
+        <h2><L hi="गलती सुधार" en="Corrections" /></h2>
+        <p><L hi="किसी खबर में गलती दिखे तो खबर के नीचे “गलती बताएं” दबाएँ या हमें ईमेल करें। गलती होने पर सुधार किया जाएगा।"
+          en="If you see a mistake, tap “Report an error” below the story or email us. Mistakes will be corrected." />{" "}
+          <a href={`mailto:${config.contact.email}`}>{config.contact.email}</a></p>
         <h2><L hi="कार्यालय" en="Office" /></h2>
         <p className="flex items-center gap-2"><MapPin size={18} className="text-primary" /> <L hi={config.contact.address} en="Ballia, Uttar Pradesh" /></p>
       </div>

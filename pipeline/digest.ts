@@ -59,11 +59,19 @@ const STOP = new Set(("के में की का से को ने प�
 const words = (t: string) => new Set(norm(t).toLowerCase().split(/[\s\p{P}\p{S}]+/u).filter((w) => w.length > 1 && !STOP.has(w)));
 
 // Same event told in different words: enough shared key words, measured against the shorter headline.
-export function sameEvent(a: string, b: string): boolean {
+export function sameEvent(a: string, b: string, minShared = 3, minRatio = 0.35): boolean {
   const A = words(a), B = words(b);
   let shared = 0;
   for (const w of A) if (B.has(w)) shared++;
-  return shared >= 3 && shared / Math.min(A.size, B.size) >= 0.35;
+  return shared >= minShared && shared / Math.min(A.size, B.size) >= minRatio;
+}
+
+// Amar Ujala's Ballia feed also carries Varanasi stories. True when the headline is about another
+// district and names no place in Ballia (its "Ballia News:" label does not count).
+const OTHER_DISTRICT = /^(?:वाराणसी|काशी|आजमगढ़|मऊ|गाजीपुर|गाज़ीपुर|जौनपुर|देवरिया|गोरखपुर|चंदौली|मिर्जापुर)(?![\p{L}\p{M}])/u;
+export function outsideBallia(headline: string): boolean {
+  const h = cleanHeadline(headline);
+  return OTHER_DISTRICT.test(h) && !PLACE.test(h);
 }
 
 // Keywords must start a word ("मंडी" matches "मंडी में", not part of a longer word).
