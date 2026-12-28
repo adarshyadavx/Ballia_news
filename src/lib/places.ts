@@ -1,13 +1,15 @@
 // Search-facing names and descriptions for categories and Ballia's tehsils.
 // Hindi first (readers search in Hindi), with the English name for "Ballia ... news" searches.
 
+// `towns`: main places of each tehsil. Shown on the area page and used by the automatic news
+// (pipeline/ai.ts) to file a story under the right tehsil.
 export const AREAS = [
-  { slug: "ballia-sadar", name: "बलिया सदर", en: "Ballia Sadar" },
-  { slug: "bansdih", name: "बांसडीह", en: "Bansdih" },
-  { slug: "rasra", name: "रसड़ा", en: "Rasra" },
-  { slug: "belthara-road", name: "बेल्थरा रोड", en: "Belthara Road" },
-  { slug: "sikandarpur", name: "सिकंदरपुर", en: "Sikandarpur" },
-  { slug: "bairia", name: "बैरिया", en: "Bairia" },
+  { slug: "ballia-sadar", name: "बलिया सदर", en: "Ballia Sadar", towns: "बलिया शहर, फेफना, नरही और चितबड़ागांव", townsEn: "Ballia city, Phephna, Narahi and Chitbaragaon" },
+  { slug: "bansdih", name: "बांसडीह", en: "Bansdih", towns: "बांसडीह, रेवती, सहतवार और मनियर", townsEn: "Bansdih, Reoti, Sahatwar and Maniyar" },
+  { slug: "rasra", name: "रसड़ा", en: "Rasra", towns: "रसड़ा नगर और आसपास के गांवों", townsEn: "Rasra town and nearby villages" },
+  { slug: "belthara-road", name: "बेल्थरा रोड", en: "Belthara Road", towns: "बेल्थरा रोड, उभांव और सीयर", townsEn: "Belthara Road, Ubhaon and Siyar" },
+  { slug: "sikandarpur", name: "सिकंदरपुर", en: "Sikandarpur", towns: "सिकंदरपुर, नवानगर, पंदह और खेजुरी", townsEn: "Sikandarpur, Nawanagar, Pandah and Khejuri" },
+  { slug: "bairia", name: "बैरिया", en: "Bairia", towns: "बैरिया, दोकटी, लालगंज और सुरेमनपुर", townsEn: "Bairia, Dokati, Lalganj and Suremanpur" },
 ] as const;
 
 export type Area = (typeof AREAS)[number];
@@ -18,6 +20,13 @@ const CATEGORY_EN: Record<string, string> = {
   "ballia-city": "Ballia City", tehsil: "Tehsils", crime: "Crime", politics: "Politics", education: "Education",
   sports: "Sports", agriculture: "Agriculture", culture: "Religion & Culture", jobs: "Jobs", "uttar-pradesh": "Uttar Pradesh",
 };
+
+// Text of an area page, also used as its description in search results.
+export const areaText = (a: Area) => ({
+  hi: `${a.towns} की ताज़ा खबरें। ${a.name} तहसील, बलिया में अपराध, हादसे, राजनीति, शिक्षा, किसान और प्रशासन से जुड़ी हिंदी न्यूज़।`,
+  en: `The latest news from ${a.townsEn} in ${a.en} tehsil, Ballia: crime, accidents, politics, education, farming and administration.`,
+});
+
 export const categoryEn = (slug: string) => CATEGORY_EN[slug] ?? null;
 
 const CATEGORY_SEO: Record<string, { title: string; description: string }> = {

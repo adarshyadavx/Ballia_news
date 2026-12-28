@@ -7,7 +7,7 @@
 import { alert, db, istHour, loadConfig, makeSlug, revalidateSite, words, baseConfig } from "./lib";
 import { collect, isGoogle, readArticle } from "./collect";
 import { checkStory, filterItem, localSafety, wordOk, writeStory } from "./ai";
-import { buildBrief, pickBrief } from "./digest";
+import { buildBrief, outsideBallia, pickBrief, sameEvent } from "./digest";
 import { pickImage } from "./images";
 
 // Paragraphs separated by blank lines -> <p> tags (text only, so "<" is escaped).
@@ -92,6 +92,13 @@ async function main() {
           const local = localSafety({ headline: b.headline, summary: b.summary, body: "", breaking: false }); if (local) reasons.push(local);
           if (p.sensitive && !local) reasons.push("संवेदनशील विषय: बिना जाँच प्रकाशित नहीं");
         } else {
+          // Clear cases first, without spending AI quota: another district, or the same event in nearly the same words.
+          const repeat = recent.some((h) => sameEvent(h, item.title, 4, 0.7));
+          if (repeat || outsideBallia(item.title)) {
+            console.log(`skip (${repeat ? "duplicate" : "other district"}): ${item.title}`);
+            if (mode !== "collect") await markSeen();
+            rejected++; continue;
+          }
           const rel = await filterItem(cfg, item, recent);
           if (!rel || rel.duplicate || rel.score < cfg.relevanceMinScore) {
             console.log(`skip (${rel?.duplicate ? "duplicate" : `score ${rel?.score ?? "?"}`}): ${item.title}`);

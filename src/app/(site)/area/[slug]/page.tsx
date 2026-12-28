@@ -7,7 +7,7 @@ import { config } from "@/lib/config";
 import { getLatest } from "@/lib/data";
 import { decodeParam } from "@/lib/slug";
 import { pageMeta } from "@/lib/seo";
-import { AREAS, areaBySlug } from "@/lib/places";
+import { AREAS, areaBySlug, areaText } from "@/lib/places";
 import { L } from "@/lib/i18n";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { NewsFeed } from "@/components/news/news-feed";
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!a) return { title: "क्षेत्र नहीं मिला" };
   return pageMeta(
     `${a.name} समाचार - ${a.name}, बलिया की ताज़ा खबरें (${a.en} News)`,
-    `${a.name} (बलिया) की ताज़ा खबरें: अपराध, हादसे, राजनीति, शिक्षा, किसान और प्रशासन की हिंदी न्यूज़। Latest ${a.en}, Ballia news in Hindi.`,
+    `${areaText(a).hi} Latest ${a.en} news in Hindi.`,
     `/area/${a.slug}`,
   );
 }
@@ -37,7 +37,7 @@ async function AreaPageContent({ params }: Props) {
       <header className="mb-10 border-b pb-8">
         <p className="inline-flex items-center gap-1 text-sm font-medium text-primary"><MapPin size={14} /> <L hi="क्षेत्र" en="Area" /></p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl"><L hi={`${a.name} समाचार`} en={`${a.en} News`} /></h1>
-        <p className="mt-2 max-w-2xl text-muted-foreground"><L hi={`${a.name}, बलिया की ताज़ा खबरें: अपराध, हादसे, राजनीति, शिक्षा, किसान और प्रशासन से जुड़ी हर खबर।`} en={`The latest news from ${a.en}, Ballia: crime, accidents, politics, education, farming and administration.`} /></p>
+        <p className="mt-2 max-w-2xl text-muted-foreground"><L hi={areaText(a).hi} en={areaText(a).en} /></p>
       </header>
 
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
